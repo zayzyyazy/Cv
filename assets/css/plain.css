@@ -11,7 +11,7 @@ img { max-width:100%; }
 pre { overflow-x:auto; }
 .date { color:var(--muted); font-size:.9rem; }
 .posts { list-style:none; padding:0; }
-.posts li { display:flex; justify-content:space-between; gap:1rem; }
+.posts li { margin-bottom:1rem; }
 figure { margin:2rem 0; }
 figcaption { color:var(--muted); font-size:.9rem; }
 figure img { border:1px solid var(--line); }
@@ -24,4 +24,6 @@ a { text-decoration-color:#ccc; }
 ul { padding-left:1.1rem; }
 li::marker { color:#bbb; }
 /* short rule under the name on the home page */
-h1:first-child::after { content:""; display:block; width:3rem; border-bottom:2px solid #111; margin-top:.9rem; }
+main > h1:first-child::after { content:""; display:block; width:3rem; border-bottom:2px solid #111; margin-top:.9rem; }
+.poem p { margin:.35rem 0; }
+.poem, .prose { margin:2rem 0; }

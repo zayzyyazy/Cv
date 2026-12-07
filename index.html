@@ -3,9 +3,8 @@ layout: default
 ---
 <h1>Zara Selim</h1>
 
-<p>I work in AI and process automation at JOBS.DE, and I study Human-Centered Computer Science &amp; Psychology at the University of Duisburg-Essen.</p>
-<p>I like understanding how a messy process really works, then building the thing that runs it. I care about what happens when it fails.</p>
-<p>I'm interested in what shapes us: technology, religion, social systems, anything that quietly changes how we think, what we believe and who we become. Lately that has mostly meant AI, and what it does to our relationships, our sense of self, our work and our productivity.</p>
+<p>I work in AI and process automation: I look at how a process really works, build the thing that runs it, and care about what happens when it fails.</p>
+<p>I study Human-Centered Computer Science &amp; Psychology at the University of Duisburg-Essen, and that's where my research interests live: what shapes us. Technology, religion, social systems, anything that quietly changes how we think, what we believe and who we become. Lately that has mostly meant AI, and what it does to our relationships, our sense of self, our work and our productivity.</p>
 <p>Below are the projects and writing that come out of my head.</p>
 <p><a href="mailto:zaraselim04@gmail.com">Email</a> · <a href="https://github.com/zayzyyazy">GitHub</a></p>
 
@@ -21,12 +20,8 @@ layout: default
 </ul>
 
 <h2>Writing</h2>
-{% if site.posts.size > 0 %}
 <ul class="posts">
 {% for post in site.posts %}
-  <li><a href="{{ post.url }}">{{ post.title }}</a> <span class="date">{{ post.date | date: "%b %Y" }}</span></li>
+  <li><a href="{{ post.url }}">{{ post.title }}</a><br><span class="date">{{ post.date | date: "%b %Y" }} · {{ post.topics | join: ", " }}</span></li>
 {% endfor %}
 </ul>
-{% else %}
-<p class="date">First pieces coming soon.</p>
-{% endif %}

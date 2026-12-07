@@ -5,6 +5,8 @@ Create `_posts/YYYY-MM-DD-short-name.md`:
     ---
     layout: post
     title: My title
+    topics: [first tag, second tag]
+    original: https://medium.com/... (optional)
     ---
     Text in Markdown.
 

@@ -4,6 +4,7 @@ layout: default
 <p><a href="/">← Zara Selim</a></p>
 <article>
 <h1>{{ page.title }}</h1>
-<p class="date">{{ page.date | date: "%-d %B %Y" }}</p>
+<p class="date">{{ page.date | date: "%B %Y" }}{% if page.topics %} · {{ page.topics | join: ", " }}{% endif %}</p>
 {{ content }}
+{% if page.original %}<p class="date"><a href="{{ page.original }}">First published on Medium</a></p>{% endif %}
 </article>
