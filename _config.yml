@@ -1,5 +1,7 @@
 title: Zara Selim
 url: https://zaraselim.com
-permalink: /writing/:slug/
 timezone: Europe/Berlin
 exclude: [WRITING.md]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { permalink: /writing/:slug/ }
