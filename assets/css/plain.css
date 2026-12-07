@@ -27,3 +27,6 @@ li::marker { color:#bbb; }
 main > h1:first-child::after { content:""; display:block; width:3rem; border-bottom:2px solid #111; margin-top:.9rem; }
 .poem p { margin:.35rem 0; }
 .poem, .prose { margin:2rem 0; }
+blockquote { margin:1.5rem 0; padding-left:1rem; border-left:2px solid #111; color:#111; }
+.more { margin-top:4rem; text-align:center; }
+.more a { text-decoration:none; color:#bbb; font-size:1.5rem; padding:.5rem 1rem; }
