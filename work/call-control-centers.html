@@ -4,12 +4,22 @@ title: Call control centers
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>Call control centers</h1>
-<p>From my previous job. Two dashboards around a voice agent: one for outbound calls, one for what happens after inbound calls.</p>
+<p>From my previous job. Two systems around a voice agent: one decides who gets called and what came of it, the other finds what is still unfinished after people call in. The idea behind both is the same: what the agent says is not proof that something happened.</p>
+
 <h2>Outbound</h2>
-<p>Staff plan lists of people to call. A background worker places the calls one at a time through the voice agent, reads the results back, sorts them, and shows who needs a follow-up.</p>
+<p>Staff import a customer list, pick who to call and when, review it, and start it. Nothing is dialled without that explicit approval. A background worker then places one call at a time through the voice agent and reads each result back.</p>
 <figure><a href="/assets/img/outbound-overview.png"><img src="/assets/img/outbound-overview.png" alt="The overview: who was called, who was reached, who booked and who still needs a person. Training data, German interface."></a><figcaption>The overview: who was called, who was reached, who booked and who still needs a person. Training data, German interface.</figcaption></figure>
+<p><b>Who may be called</b> is checked again at every step, up to the moment before dialling: do-not-call requests, a limit on attempts, existing appointments, shared numbers, callbacks that are not due yet. If someone asked never to be called again, that cannot be overridden.</p>
+<p><b>What happened</b> is decided by fixed rules, not a model. An appointment counts as booked only if the booking function confirmed it. Refusals and callback wishes come only from the customer's own words, with the quote kept. Anything ambiguous goes to a person.</p>
 <figure><a href="/assets/img/outbound-customer.png"><img src="/assets/img/outbound-customer.png" alt="One customer: the current status, buttons to record the result, and the lines from the call that explain why the system decided that."></a><figcaption>One customer: the current status, buttons to record the result, and the lines from the call that explain why the system decided that.</figcaption></figure>
+<p><b>When something breaks</b>, it stops instead of guessing. A lost or unclear answer is never retried, so nobody gets called twice; the list pauses until it is resolved. A lock can halt all calling, and a separate recovery service can restart the system. The dashboard and the calling worker run as separate processes, after a freeze showed why they should.</p>
 <figure><a href="/assets/img/outbound-list.png"><img src="/assets/img/outbound-list.png" alt="The customer list, with filters, call preparation and CSV import and export."></a><figcaption>The customer list, with filters, call preparation and CSV import and export.</figcaption></figure>
+
 <h2>Inbound</h2>
-<p>Finished calls are imported and split into the separate requests the caller made. For each one, the dashboard checks what the agent actually did and lists what a person still has to do or check.</p>
-<p>Screenshots use made-up training data, never real customers.</p>
+<p>Finished calls are imported on a schedule, read-only. Each call is turned into who said what and which functions ran, then split into the separate requests the caller made, because one call often holds several with different outcomes.</p>
+<p>For every request the system checks what the agent actually did: function results, ticket numbers, transfers. It then sorts it into work to do, something to check, or nothing. Repeat calls about the same matter join one case, and staff can take it, add notes, close or reopen it.</p>
+<p>It uses no AI on purpose: every task traces back to quoted evidence, and no call content is sent to a model.</p>
+
+<h2>Built with</h2>
+<p>Node.js and TypeScript, React, SQLite, and a voice-agent platform's API, deployed on a Linux server behind nginx.</p>
+<p class="date">Screenshots use made-up training data, never real customers.</p>
