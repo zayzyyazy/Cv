@@ -1,0 +1,18 @@
+---
+layout: default
+title: PaperGuard
+---
+<p><a href="/">← Zara Selim</a></p>
+<h1>PaperGuard</h1>
+<p>Checks a document against a specification and says exactly what's wrong, and what it isn't sure about.</p>
+<h2>The problem</h2>
+<p>Checking a document against a formatting specification means dozens of small comparisons: fonts, margins, spacing, section order, abstract length, citations. They're tedious, easy to miss, and every reviewer does them a little differently.</p>
+<h2>What it does</h2>
+<p>An n8n workflow that takes an uploaded .docx, reads its underlying OOXML structure, checks it against an explicit pack of 18 policies, and returns PASS, FAIL or REVIEW_REQUIRED for each one, with the expected value next to what was actually found.</p>
+<figure><a href="/assets/img/paperguard-n8n-full.webp"><img src="/assets/img/paperguard-n8n.webp" alt="The real PaperGuard n8n workflow canvas, with numbered markers on its main stages."></a><figcaption>The full n8n workflow, as built. Built-in nodes only, no AI credential.</figcaption></figure>
+<figure><a href="/assets/img/paperguard-report.webp"><img src="/assets/img/paperguard-report.webp" alt="PaperGuard result for a test document: 7 of 18 requirements passed, listing issues with expected and detected values."></a><figcaption>The result for one test document. Not an accuracy metric.</figcaption></figure>
+<h2>What I built</h2>
+<ul><li>The extraction step that treats a DOCX as a ZIP archive and normalizes its XML into something checkable.</li><li>The policy pack and validators: section labels, abstract bounds, fonts, spacing, margins, author/year citation matching, heading hierarchy.</li><li>Report aggregation into PASS / FAIL / REVIEW_REQUIRED / NOT_CHECKED, and smoke tests for missing-reference and review cases.</li></ul>
+<h2>What was interesting</h2>
+<p>No LLM, on purpose. Margins and fonts have right answers and code checks them the same way every time. A model would only add cost and variability. Where the answer is genuinely unclear, the report says so and hands it to a person instead of guessing.</p>
+<p><a href="https://github.com/zayzyyazy/n8n-paperguard-document-validator">Code and notes on GitHub</a></p>

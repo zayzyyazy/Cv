@@ -1,0 +1,5 @@
+title: Zara Selim
+url: https://zaraselim.com
+permalink: /writing/:slug/
+timezone: Europe/Berlin
+exclude: [WRITING.md]

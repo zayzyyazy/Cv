@@ -1,0 +1,17 @@
+---
+layout: default
+title: Waybill
+---
+<p><a href="/">← Zara Selim</a></p>
+<h1>Waybill</h1>
+<p>Three systems disagree about an order. Waybill works out which orders need a person, and why.</p>
+<h2>The problem</h2>
+<p>Checking an order by hand means looking it up in Shopify, in the carrier's tracking and in a folder of delivery documents, then deciding which source to trust when they disagree. It's slow, repetitive, and the judgment calls end up in someone's head.</p>
+<h2>What it does</h2>
+<p>An n8n workflow that pulls fulfilments from Shopify, matches carrier tracking by tracking number, searches Google Drive for proof of delivery or customs documents when the rules require it, and rolls everything up into one status per order: HEALTHY, WATCH or EXCEPTION, with issue codes and a recommended action.</p>
+<figure><a href="/assets/img/waybill-n8n-full.webp"><img src="/assets/img/waybill-n8n.webp" alt="The real Waybill n8n workflow canvas, with numbered markers on its main stages."></a><figcaption>The real n8n canvas, cropped. Private Shopify endpoint labels are redacted.</figcaption></figure>
+<h2>What I built</h2>
+<ul><li>The complete n8n workflow: Shopify token exchange and GraphQL query, carrier response normalization, Drive document check and order roll-up.</li><li>The rule set in JavaScript, with traceable issue codes such as POD_DOCUMENT_MISSING and actions such as CREATE_SUPPORT_TASK.</li><li>A separate failure branch for carrier API errors, plus smoke tests that run the exported rule code against synthetic cases.</li></ul>
+<h2>What was interesting</h2>
+<p>It deliberately uses no AI. These are questions with right answers, so they're handled by rules you can read. Every status carries the reasons that caused it, and the repository documents where the workflow still falls short, e.g. Shopify and Drive failures don't yet have an equivalent recovery path.</p>
+<p><a href="https://github.com/zayzyyazy/n8n-waybill-reconciliation">Code and notes on GitHub</a></p>

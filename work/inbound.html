@@ -1,0 +1,21 @@
+---
+layout: default
+title: Inbound Voice Operations
+---
+<p><a href="/">← Zara Selim</a></p>
+<h1>Inbound Voice Operations</h1>
+<p class="date">From my previous job.</p>
+<p>An inbound voice agent moved from prompt-controlled behaviour to a system that can be verified, tested and trusted.</p>
+<h2>The problem</h2>
+<p>A voice agent handling inbound operational calls can sound helpful while doing the wrong thing: skipping verification, calling functions in the wrong order, promising a ticket that was never created, or answering a delivery question from guesswork. Tuning the prompt one bad call at a time doesn't fix that.</p>
+<h2>What it does</h2>
+<p>A Leaping workflow where the agent handles the conversation but sensitive steps run through state, functions and deterministic exits: intent routing, customer lookup, verification (phone + birthday, postal/address, or an insurance-number fallback), then function-backed status, update, ticket and transfer actions. Around it, a QA process that checks what the agent said against what the functions actually did.</p>
+<figure><a href="/assets/img/va-inbound-leaping.webp"><img src="/assets/img/va-inbound-leaping.webp" alt="The real inbound Leaping Studio workflow, redacted: helper functions, customer lookup, open-case check, intent classification dialogue, intent field setters and verification method routing, with numbered markers."></a><figcaption>The real Leaping Studio canvas, cropped and redacted. Prompt text and identifying wording are removed.</figcaption></figure>
+<figure><a href="/assets/img/va-inbound-call-library.webp"><img src="/assets/img/va-inbound-call-library.webp" alt="Redacted call library grouping production calls by request type, with findings and issue counts."></a><figcaption>Production calls grouped by request, with findings and issues. Identifiers removed.</figcaption></figure>
+<figure><a href="/assets/img/va-inbound-regression.webp"><img src="/assets/img/va-inbound-regression.webp" alt="Regression sheet: 58 tests, 35 P0, release-gate rules per change type, and issue classes such as VER-SKIP, TICKET-MISSING and TRANSFER-MISSING."></a><figcaption>The regression gate: which tests must rerun for which kind of change, and the issue classes they map to.</figcaption></figure>
+<figure><a href="/assets/img/va-inbound-call-debug.webp"><img src="/assets/img/va-inbound-call-debug.webp" alt="Redacted call review: findings with timestamps, main issue, rating and a generated review object."></a><figcaption>Reviewing a single call: confirmed findings, main issue and a structured review object.</figcaption></figure>
+<h2>What I built</h2>
+<ul><li>Designed and debugged intent routing for operational support calls, and redesigned verification around phone, address/postal and identifier fallback paths.</li><li>Investigated authentication bypass, wrong function order, verification loops, missing and duplicate tickets, transfer misses and false success claims.</li><li>Helped move delivery/status logic from LLM reasoning into backend-driven fields and deterministic date cases, and helped introduce deterministic MCP/backend components for sensitive decisions.</li><li>Audited large production call cohorts instead of single bad calls, and turned recurring failures into QA categories and regression cases.</li></ul>
+<h2>What was interesting</h2>
+<p>The fix wasn't a better prompt. It was architectural: the agent converses, but sensitive decisions need state, functions, deterministic exits and backend proof. “I've created a ticket” only counts if a ticket function actually returned success.</p>
+<p><a href="https://github.com/zayzyyazy/voice-agent-inbound-operations">Code and notes on GitHub</a></p>
