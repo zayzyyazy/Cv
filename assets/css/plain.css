@@ -28,5 +28,5 @@ main > h1:first-child::after { content:""; display:block; width:3rem; border-bot
 .poem p { margin:.35rem 0; }
 .poem, .prose { margin:2rem 0; }
 blockquote { margin:1.5rem 0; padding-left:1rem; border-left:2px solid #111; color:#111; }
-.more { margin-top:60vh; font-size:.7rem; }
-.more a { color:#bbb; text-decoration:none; }
+.more { margin-top:130vh; font-size:.6rem; }
+.more a { color:#ccc; text-decoration:none; }
