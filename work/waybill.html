@@ -12,6 +12,8 @@ title: Waybill
 <figure><a href="/assets/img/waybill-n8n-full.webp"><img src="/assets/img/waybill-n8n.webp" alt="The real Waybill n8n workflow canvas, with numbered markers on its main stages."></a><figcaption>The real n8n canvas, cropped. Private Shopify endpoint labels are redacted.</figcaption></figure>
 <h2>What I built</h2>
 <ul><li>The complete n8n workflow: Shopify token exchange and GraphQL query, carrier response normalization, Drive document check and order roll-up.</li><li>The rule set in JavaScript, with traceable issue codes such as POD_DOCUMENT_MISSING and actions such as CREATE_SUPPORT_TASK.</li><li>A separate failure branch for carrier API errors, plus smoke tests that run the exported rule code against synthetic cases.</li></ul>
+<h2>Delivered, but missing proof</h2>
+<p>Take a fictional order that the carrier marks delivered. There’s no proof of delivery attached, and the Drive search finds none. Because the document is required in this case, Waybill records <code>EXCEPTION</code> with <code>POD_DOCUMENT_MISSING</code> and recommends a support task. A carrier outage is different: it has its own failure path, and the same recovery isn’t built for Shopify or Drive failures.</p>
 <h2>What was interesting</h2>
 <p>It deliberately uses no AI. These are questions with right answers, so they're handled by rules you can read. Every status carries the reasons that caused it, and the repository documents where the workflow still falls short, e.g. Shopify and Drive failures don't yet have an equivalent recovery path.</p>
 <p><a href="https://github.com/zayzyyazy/n8n-waybill-reconciliation">Code and notes on GitHub</a></p>

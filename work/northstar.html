@@ -13,6 +13,8 @@ title: NorthStar
 <figure><a href="/assets/img/northstar-review-loop.webp"><img src="/assets/img/northstar-review-loop.webp" alt="Close-up of the NorthStar candidate generation and manager approval branches."></a><figcaption>Close-up: repeated corrections create pending candidates; a separate approval path activates them.</figcaption></figure>
 <h2>What I built</h2>
 <ul><li>The decision workflow: catalog lookup, recovery-vs-scrap calculation, deterministic rules and policy matching.</li><li>The AI step with constrained context and an allowed-action list, plus fallbacks for malformed model output.</li><li>The human loop: employee review and override history, correction-pattern analysis and a separate manager approval branch.</li></ul>
+<h2>A damaged return, step by step</h2>
+<p>In a fictional return, the model recommends scrapping a high-value item with major damage. The hard rule sends it to <code>MANUAL_REVIEW</code> instead. The recommendation is not permission to scrap the item. On a separate path, a pattern of employee corrections can suggest a new policy, but it stays pending until a manager approves it. The approval screen is a prototype: it doesn’t show the supporting evidence yet.</p>
 <h2>What was interesting</h2>
 <p>The model never acts on its own output. Learning from corrections is plain deterministic JavaScript, not model training, and a proposed policy stays PENDING until a manager approves it.</p>
 <p><a href="https://github.com/zayzyyazy/n8n-northstar-human-review">Code and notes on GitHub</a></p>
