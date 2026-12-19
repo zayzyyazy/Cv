@@ -1,0 +1,27 @@
+---
+layout: default
+title: Session Pulse
+---
+<p><a href="/">← Zara Selim</a></p>
+<h1>Session Pulse</h1>
+<p>A small Mac panel for the work I hand to assistants. It shows what’s running, what’s queued, what’s done, and what actually needs me. I can leave it pinned above my other windows instead of opening each conversation to see if I’m holding something up.</p>
+
+<h2>One task, several decisions</h2>
+<p>A question and a task don’t have the same finish line. I might answer one approval question while the work itself is still waiting. And by the time I reply, the question might have changed. The panel’s <strong>Needs You</strong> view tracks the open request, not just the task it belongs to.</p>
+<figure>
+  <figcaption>A fictional task: preparing a poster for print.</figcaption>
+  <ol>
+    <li><strong>Request A opens:</strong> “Approve the A4 proof.” The task is still waiting.</li>
+    <li><strong>Request B replaces it:</strong> The printer needs A3 instead. “Approve the A3 proof” is now the only request shown.</li>
+    <li><strong>A late reply approves A:</strong> B stays visible. The reply does not match the current request.</li>
+    <li><strong>The reply approves B:</strong> The alert disappears. The print task is not marked done.</li>
+  </ol>
+</figure>
+
+<h2>What happens under the panel</h2>
+<p>The shelf is a native Swift/AppKit window that can float above other apps. It watches a local status file and keeps showing the last valid snapshot if the file becomes unreadable. A separate writer takes a lock, checks the revision, and swaps the finished file into place in one operation. The reader doesn’t have to make sense of a half-written file.</p>
+<p>Closing a request takes the task ID <em>and</em> the current request ID. The writer rejects a mismatched request or revision. Grouping work by assistant, such as Dot and Claude, is a view of that snapshot, not a connection to their inboxes.</p>
+
+<h2>What I checked</h2>
+<p>The writer’s fixture tests passed for stale updates, conflicting revisions and parallel acknowledgements. That verifies how local updates are handled, not that every chat feeds the shelf. An approved update still has to reach the Mac; the panel doesn’t read chats or infer replies by itself.</p>
+<p>I set the workflow and the rules for when an alert should disappear, then built and tested the prototype with AI coding help.</p>
