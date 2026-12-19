@@ -1,7 +1,6 @@
 ---
 layout: post
 title: Did we choose the bot?
-topics: [Voice agents, Human–AI interaction]
 ---
 By Zara
 
@@ -17,4 +16,4 @@ I don’t know that I’d choose a person every time. Some days I’d take the q
 
 ## Source
 
-Liao et al., “[Generative AI as backup production under labor constraints: System-level gains despite inferior task performance](https://academic.oup.com/pnasnexus/article/5/12/pgag371/9231789),” PNAS Nexus.
+Liao et al., “Generative AI as backup production under labor constraints: System-level gains despite inferior task performance,” PNAS Nexus, <https://academic.oup.com/pnasnexus/article/5/12/pgag371/9231789>
