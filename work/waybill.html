@@ -4,16 +4,12 @@ title: Waybill
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>Waybill</h1>
-<p>Three systems disagree about an order. Waybill works out which orders need a person, and why.</p>
-<h2>The problem</h2>
-<p>Checking an order by hand means looking it up in Shopify, in the carrier's tracking and in a folder of delivery documents, then deciding which source to trust when they disagree. It's slow, repetitive, and the judgment calls end up in someone's head.</p>
-<h2>What it does</h2>
-<p>An n8n workflow that pulls fulfilments from Shopify, matches carrier tracking by tracking number, searches Google Drive for proof of delivery or customs documents when the rules require it, and rolls everything up into one status per order: HEALTHY, WATCH or EXCEPTION, with issue codes and a recommended action.</p>
-<figure><a href="/assets/img/waybill-n8n-full.webp"><img src="/assets/img/waybill-n8n.webp" alt="The real Waybill n8n workflow canvas, with numbered markers on its main stages."></a><figcaption>The real n8n canvas, cropped. Private Shopify endpoint labels are redacted.</figcaption></figure>
-<h2>What I built</h2>
-<ul><li>The complete n8n workflow: Shopify token exchange and GraphQL query, carrier response normalization, Drive document check and order roll-up.</li><li>The rule set in JavaScript, with traceable issue codes such as POD_DOCUMENT_MISSING and actions such as CREATE_SUPPORT_TASK.</li><li>A separate failure branch for carrier API errors, plus smoke tests that run the exported rule code against synthetic cases.</li></ul>
+<p>Which orders need a person, and why? Waybill compares order information, carrier tracking and delivery documents, and gives each order a status with a reason and recommended action.</p>
 <h2>Delivered, but missing proof</h2>
-<p>Take a fictional order that the carrier marks delivered. There’s no proof of delivery attached, and the Drive search finds none. Because the document is required in this case, Waybill records <code>EXCEPTION</code> with <code>POD_DOCUMENT_MISSING</code> and recommends a support task. A carrier outage is different: it has its own failure path, and the same recovery isn’t built for Shopify or Drive failures.</p>
-<h2>What was interesting</h2>
-<p>It deliberately uses no AI. These are questions with right answers, so they're handled by rules you can read. Every status carries the reasons that caused it, and the repository documents where the workflow still falls short, e.g. Shopify and Drive failures don't yet have an equivalent recovery path.</p>
+<p>Take a fictional order that the carrier marks delivered. Proof of delivery is required, but the document search finds none. Waybill returns <code>EXCEPTION</code>, with <code>POD_DOCUMENT_MISSING</code>, and recommends creating a support task.</p>
+<p>A carrier outage is different. When the shipment can be identified, the failure branch returns <code>WATCH</code> and recommends <code>RETRY_CARRIER</code>. One case needs someone to investigate a missing document; the other needs another lookup. Both are covered by synthetic tests of the exported rules.</p>
+<figure><a href="/assets/img/waybill-n8n.webp"><img src="/assets/img/waybill-n8n.webp" alt="Waybill workflow with document checking and carrier error paths before order roll-up."></a><figcaption>The n8n workflow. Document and carrier-error paths come together before the order status is calculated.</figcaption></figure>
+<h2>What I built</h2>
+<ul><li>The n8n workflow: Shopify order lookup, carrier response normalization, Google Drive document check and order roll-up.</li><li>The JavaScript rule set, with issue codes and recommended actions for each status.</li><li>A separate carrier-error branch and smoke tests for the exported logic.</li></ul>
+<p>I used readable rules because the checks depend on defined requirements and observable evidence. The workflow currently has no equivalent recovery path for Shopify or Drive failures.</p>
 <p><a href="https://github.com/zayzyyazy/n8n-waybill-reconciliation">Code and notes on GitHub</a></p>

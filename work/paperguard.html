@@ -4,17 +4,13 @@ title: PaperGuard
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>PaperGuard</h1>
-<p>Checks a document against a specification and says exactly what's wrong, and what it isn't sure about.</p>
-<h2>The problem</h2>
-<p>Checking a document against a formatting specification means dozens of small comparisons: fonts, margins, spacing, section order, abstract length, citations. They're tedious, easy to miss, and every reviewer does them a little differently.</p>
-<h2>What it does</h2>
-<p>An n8n workflow that takes an uploaded .docx, reads its underlying OOXML structure, checks it against an explicit pack of 18 policies, and returns PASS, FAIL or REVIEW_REQUIRED for each one, with the expected value next to what was actually found.</p>
-<figure><a href="/assets/img/paperguard-n8n-full.webp"><img src="/assets/img/paperguard-n8n.webp" alt="The real PaperGuard n8n workflow canvas, with numbered markers on its main stages."></a><figcaption>The full n8n workflow, as built. Built-in nodes only, no AI credential.</figcaption></figure>
-<figure><a href="/assets/img/paperguard-report.webp"><img src="/assets/img/paperguard-report.webp" alt="PaperGuard result for a test document: 7 of 18 requirements passed, listing issues with expected and detected values."></a><figcaption>The result for one test document. Not an accuracy metric.</figcaption></figure>
+<p>A Word document checker that reports what it expected, what it found and where a person needs to decide.</p>
+<h2>When the document is missing a section</h2>
+<p>Imagine a document with no abstract. The required section is missing, so there is no abstract length to measure. The validation step marks the length check as unchecked; in the current report, that rule is still recorded as <code>FAIL</code>. The report should distinguish a missing section from a measurement that failed its bounds.</p>
+<p>A figure whose ownership is unclear is a different kind of problem: PaperGuard can flag it for review instead of inferring who made it.</p>
+<figure><a href="/assets/img/paperguard-report.webp"><img src="/assets/img/paperguard-report.webp" alt="Test document result with expected and detected formatting values."></a><figcaption>Result for a test document, showing expected and detected values.</figcaption></figure>
 <h2>What I built</h2>
-<ul><li>The extraction step that treats a DOCX as a ZIP archive and normalizes its XML into something checkable.</li><li>The policy pack and validators: section labels, abstract bounds, fonts, spacing, margins, author/year citation matching, heading hierarchy.</li><li>Report aggregation into PASS / FAIL / REVIEW_REQUIRED / NOT_CHECKED, and smoke tests for missing-reference and review cases.</li></ul>
-<h2>A figure with no clear attribution</h2>
-<p>Imagine a report with a figure whose ownership or source isn’t clear. The reader needs to know whether it’s the author’s figure or reproduced from somewhere else. PaperGuard can flag it as <code>REVIEW_REQUIRED</code> rather than infer ownership. A fixed rule is different: the report can show the required font beside the one it detected. Neither check tells you whether the research is sound.</p>
-<h2>What was interesting</h2>
-<p>No LLM, on purpose. Margins and fonts have right answers and code checks them the same way every time. A model would only add cost and variability. Where the answer is genuinely unclear, the report says so and hands it to a person instead of guessing.</p>
+<p>An n8n workflow that reads the XML inside a DOCX file, resolves document formatting and checks explicit rules for section labels, abstracts, fonts, margins, citations and headings.</p>
+<figure><a href="/assets/img/paperguard-n8n.webp"><img src="/assets/img/paperguard-n8n.webp" alt="PaperGuard workflow from document extraction through validators and report."></a><figcaption>The actual n8n workflow, from document extraction through the rule checks to reporting.</figcaption></figure>
+<p>I built the extraction, validators, report aggregation and synthetic tests. The checks use deterministic code, and ambiguous cases can be handed to a reviewer. The validator checks against a specification; it cannot judge the research itself.</p>
 <p><a href="https://github.com/zayzyyazy/n8n-paperguard-document-validator">Code and notes on GitHub</a></p>

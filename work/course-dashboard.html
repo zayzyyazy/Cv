@@ -4,25 +4,18 @@ title: Course Dashboard
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>Course Dashboard</h1>
-<p>My own study system for university: a macOS app that holds a whole semester. Courses, lectures, exercise sheets, topics, notes, progress, exam dates and an AI tutor, all in a vault on my machine. It goes from a folder of PDFs to knowing what to study today.</p>
-<figure><a href="/assets/img/study-overview.jpg"><img src="/assets/img/study-overview.jpg" alt="The study overview: pinned lectures, the suggested next step and every course."></a><figcaption>The study overview: pinned lectures, the suggested next step and every course.</figcaption></figure>
+<p>My own study system for university. I wanted to turn a semester of lecture PDFs into something I could study from without losing the work I'd already put in.</p>
+<h2>When a study guide has to be rebuilt</h2>
+<p>AI processing is optional, with a cost estimate before generation. A failed first run remains visible and can be retried. When a refresh fails, the previous study material stays available alongside the error. The original PDF and my notes remain linked to the lecture.</p>
+<figure><a href="/assets/img/study-refresh-demo.png"><img src="/assets/img/study-refresh-demo.png" alt="A synthetic lecture with its previous study material still marked ready and a refresh failure warning."></a><figcaption>Isolated demo with an invented lecture and a forced refresh failure. The previous guide is still available.</figcaption></figure>
+<p>A successful rebuild replaces generated material. Progress and pins carry over for topics with matching titles. Before confirming, I can see what will be replaced, which notes will be kept and which progress may be affected.</p>
+<figure><a href="/assets/img/study-regeneration-demo.png"><img src="/assets/img/study-regeneration-demo.png" alt="Regeneration confirmation with notes, topic progress and matching-title caveat."></a><figcaption>Isolated demo with synthetic data. The confirmation shows what regeneration keeps and what may change.</figcaption></figure>
 <h2>Getting a semester in</h2>
-<p>I can link a whole course folder at once. The originals stay where they are, and files are sorted into lectures, exercises, exam preparation and summaries. Re-linking skips duplicates and finds moved files. Scanned pages can be read with free OCR on the Mac, and handwritten ones with optional AI transcription.</p>
-<p>AI processing is opt-in and shows an estimated cost first. If it fails, the item stays visible with a retry, and regenerating keeps my notes, pins and progress.</p>
-<figure><a href="/assets/img/study-course.jpg"><img src="/assets/img/study-course.jpg" alt="A course page: linked exercise sheets and summaries, with scans flagged for OCR."></a><figcaption>A course page: linked exercise sheets and summaries, with scans flagged for OCR.</figcaption></figure>
+<p>I can link a whole course folder while the originals stay where they are. Re-linking skips duplicates. Scanned pages can use free on-device OCR, and handwriting can use optional AI transcription.</p>
+<figure><a href="/assets/img/study-relink-demo.png"><img src="/assets/img/study-relink-demo.png" alt="A synthetic course with one lecture and a relink message showing zero new PDFs."></a><figcaption>Isolated demo. Linking the same source again leaves one lecture. The example is marked image-only.</figcaption></figure>
 <h2>From lecture to topics</h2>
-<p>A lecture becomes a tree: course, lecture, topic, subtopic. Each topic gets a summary card, shows what it builds on, and can be expanded when I want to go deeper. A topic that is too big can become its own study unit. Maths renders properly, and answers follow the language of the lecture.</p>
-<figure><a href="/assets/img/study-topic.jpg"><img src="/assets/img/study-topic.jpg" alt="A topic page: what it builds on, a summary from the lecture, and practice one click away."></a><figcaption>A topic page: what it builds on, a summary from the lecture, and practice one click away.</figcaption></figure>
-<figure><a href="/assets/img/study-lecture.jpg"><img src="/assets/img/study-lecture.jpg" alt="A lecture: progress, the original PDF, a quick note and where it sits in the course."></a><figcaption>A lecture: progress, the original PDF, a quick note and where it sits in the course.</figcaption></figure>
-<figure><a href="/assets/img/study-map.jpg"><img src="/assets/img/study-map.jpg" alt="The study map: every topic and subtopic in a lecture."></a><figcaption>The study map: every topic and subtopic in a lecture.</figcaption></figure>
-<h2>Practice and tutor</h2>
-<p>Exercise sheets attach to their lecture and are treated differently: problem types and procedures, linked to the subtopics they train. There is an exercise coach for practice and a tutor I can ask about a lecture, a topic or any highlighted sentence.</p>
-<h2>Notes</h2>
-<p>I highlight text and save it as a note, pin it to the screen, or ask about it. Notes can be refined, merged, reordered, filtered by topic and studied in their own view.</p>
-<figure><a href="/assets/img/study-highlight.jpg"><img src="/assets/img/study-highlight.jpg" alt="Highlight a sentence and save it as a note, pin it, or ask AI about it."></a><figcaption>Highlight a sentence and save it as a note, pin it, or ask AI about it.</figcaption></figure>
-<figure><a href="/assets/img/study-pin.jpg"><img src="/assets/img/study-pin.jpg" alt="A pinned sentence stays floating on screen while I keep reading."></a><figcaption>A pinned sentence stays floating on screen while I keep reading.</figcaption></figure>
-<h2>Planning</h2>
-<p>I track what I've studied and how confident I am. The home screen shows exam countdowns and the next step for each course, and I can chat about my study plan based on my real progress. A read-only connector also lets Claude see where I am and suggest what to do today.</p>
-<h2>Built with</h2>
-<p>Electron, React, Vite, Tailwind, a Swift helper using Apple Vision for OCR, and the OpenAI API. Around 25,000 lines of code.</p>
+<p>A lecture becomes a tree of topics and subtopics. Topics get summaries and show what they build on. Exercise sheets attach to the same lecture so I can practise the material. I can save highlighted text as notes, pin things to revisit and track my progress.</p>
+<figure><a href="/assets/img/study-topic.jpg"><img src="/assets/img/study-topic.jpg" alt="A programming topic with summary and practice options."></a><figcaption>A topic view, with the summary and practice available together.</figcaption></figure>
+<h2>Planning and implementation</h2>
+<p>The home screen uses exam dates and study progress to suggest what to do next. Built with Electron, React, Vite, Tailwind, Apple Vision for local OCR and the OpenAI API.</p>
 <p><a href="https://github.com/zayzyyazy/course-dashboard">Code on GitHub</a></p>
