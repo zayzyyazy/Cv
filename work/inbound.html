@@ -15,4 +15,30 @@ title: Inbound Voice Operations
 <h2>My part</h2>
 <ul><li>Designed and debugged intent routing, and redesigned verification around phone, address/postal and identifier fallback paths.</li><li>Investigated authentication bypass, wrong function order, verification loops, missing and duplicate tickets, transfer misses and false success claims.</li><li>Audited calls and turned recurring failures into QA categories and regression cases.</li><li>Helped move delivery and status logic into backend-driven fields and deterministic date cases, and helped introduce deterministic MCP/backend components for sensitive decisions.</li></ul>
 <p>Putting sensitive decisions behind fixed steps limits conversational flexibility, but makes those steps more predictable and testable. For the staff tools that handle unfinished work after calls, see <a href="/work/call-control-centers.html">Call control centers</a>.</p>
+<h2>The problem</h2>
+<p>A voice agent handling inbound operational calls can sound helpful while doing the wrong thing: skipping verification, calling functions in the wrong order, promising a ticket that was never created, or answering a delivery question from guesswork. Tuning the prompt one bad call at a time doesn't fix that.</p>
+<h2>How it works</h2>
+<p>A Leaping workflow where the agent handles the conversation but sensitive steps run through state, functions and deterministic exits: intent routing, customer lookup, verification (phone + birthday, postal/address, or an insurance-number fallback), then function-backed status, update, ticket and transfer actions. Around it, a QA process that checks what the agent said against what the functions actually did.</p>
+<figure><a href="/assets/img/va-inbound-leaping.webp"><img src="/assets/img/va-inbound-leaping.webp" alt="The real inbound Leaping Studio workflow, redacted: helper functions, customer lookup, open-case check, intent classification dialogue, intent field setters and verification method routing, with numbered markers." loading="lazy"></a><figcaption>The real Leaping Studio canvas, cropped and redacted. Prompt text and identifying wording are removed.</figcaption></figure>
+<ol>
+<li><strong>Helpers.</strong> Current time, and the caller's number cleaned before any lookup. <span class="date">Function: get_now · Function: clean_phone_number</span></li>
+<li><strong>Customer lookup.</strong> Phone-based lookup can prefill candidate customer context. <span class="date">Function: get_… (name redacted)</span></li>
+<li><strong>Open-case check.</strong> Is there already an open case for this caller? <span class="date">Function: check_open</span></li>
+<li><strong>Branch on open case.</strong> A deterministic branch, not a prompt instruction. <span class="date">Junction: field(is_open) == true</span></li>
+<li><strong>Intent classification.</strong> Routes to product change, delivery status, cancellation, address change, reactivation, new-customer order, transfer or other. <span class="date">Dialogue: Intentermittlung</span></li>
+<li><strong>Normalize the intent.</strong> Each route writes one normalized intent field for the stages that follow. <span class="date">Field Setter: intent = …</span></li>
+<li><strong>New-customer route.</strong> New customers go to a callback handoff instead of a protected action. <span class="date">Field Setter: intent = neukunden_bestellung</span></li>
+<li><strong>Verification routing.</strong> Insurance number, postal code, not identifiable, or transfer: protected actions wait for verification. <span class="date">vnr · plz · nicht … · Call T… (partly visible)</span></li>
+</ol>
+<h2>What I found interesting</h2>
+<p>The fix wasn't a better prompt. It was architectural: the agent converses, but sensitive decisions need state, functions, deterministic exits and backend proof. “I've created a ticket” only counts if a ticket function actually returned success.</p>
+<h2>An example</h2>
+<p class="date">From the public reconstruction · src/operations.js</p>
+<pre><code>if (protectedBeforeVerified) flags.push(&quot;verification_bypass&quot;);
+if (promisedAction &amp;&amp; !functionSuccess) flags.push(&quot;promised_without_evidence&quot;);
+if (ticketResults.length &gt; 1) flags.push(&quot;duplicate_ticket_risk&quot;);</code></pre>
+<h2>Screenshots</h2>
+<figure><a href="/assets/img/va-inbound-call-library.webp"><img src="/assets/img/va-inbound-call-library.webp" alt="Redacted call library grouping production calls by request type, with findings and issue counts." loading="lazy"></a><figcaption>Production calls grouped by request, with findings and issues. Identifiers removed.</figcaption></figure>
+<figure><a href="/assets/img/va-inbound-regression.webp"><img src="/assets/img/va-inbound-regression.webp" alt="Regression sheet: 58 tests, 35 P0, release-gate rules per change type, and issue classes such as VER-SKIP, TICKET-MISSING and TRANSFER-MISSING." loading="lazy"></a><figcaption>The regression gate: which tests must rerun for which kind of change, and the issue classes they map to.</figcaption></figure>
+<figure><a href="/assets/img/va-inbound-call-debug.webp"><img src="/assets/img/va-inbound-call-debug.webp" alt="Redacted call review: findings with timestamps, main issue, rating and a generated review object." loading="lazy"></a><figcaption>Reviewing a single call: confirmed findings, main issue and a structured review object.</figcaption></figure>
 <p><a href="https://github.com/zayzyyazy/voice-agent-inbound-operations">Code and notes on GitHub</a></p>

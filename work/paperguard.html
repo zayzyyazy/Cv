@@ -13,4 +13,28 @@ title: PaperGuard
 <p>An n8n workflow that reads the XML inside a DOCX file, resolves document formatting and checks explicit rules for section labels, abstracts, fonts, margins, citations and headings.</p>
 <figure><a href="/assets/img/paperguard-n8n.webp"><img src="/assets/img/paperguard-n8n.webp" alt="PaperGuard workflow from document extraction through validators and report."></a><figcaption>The actual n8n workflow, from document extraction through the rule checks to reporting.</figcaption></figure>
 <p>I built the extraction, validators, report aggregation and synthetic tests. The checks use deterministic code, and ambiguous cases can be handed to a reviewer. The validator checks against a specification; it cannot judge the research itself.</p>
+<h2>The problem</h2>
+<p>Checking a document against a formatting specification means dozens of small comparisons: fonts, margins, spacing, section order, abstract length, citations. They're tedious, easy to miss, and every reviewer does them a little differently.</p>
+<h2>How it works</h2>
+<p>An n8n workflow that takes an uploaded .docx, reads its underlying OOXML structure, checks it against an explicit pack of 18 policies, and returns PASS, FAIL or REVIEW_REQUIRED for each one, with the expected value next to what was actually found.</p>
+<ol>
+<li><strong>Upload.</strong> A .docx uploaded through an n8n form. <span class="date">On form submission</span></li>
+<li><strong>Unpack the DOCX.</strong> A DOCX is a ZIP. Read document.xml and styles.xml. <span class="date">Prepare DOCX as ZIP → Compression → Parse DOCX Structure</span></li>
+<li><strong>Normalize.</strong> Paragraphs, runs, spacing, margins, headings. <span class="date">Normalize Document Structure → Resolve Effective Formatting</span></li>
+<li><strong>Load the policy pack.</strong> 18 explicit rules. The pack's identity is illustrative. <span class="date">Load University Policy</span></li>
+<li><strong>Deterministic checks.</strong> Code checks things that have right answers. <span class="date">Validate Formatting Rules → Required Sections → Citations &amp; References → Margins → Heading Hierarchy</span></li>
+<li><strong>Review heuristics.</strong> Unclear figure sources or quotations become REVIEW_REQUIRED. <span class="date">Validate Figures → Validate Long Quotations</span></li>
+<li><strong>Report.</strong> PASS / FAIL / REVIEW_REQUIRED per policy, expected vs. detected. <span class="date">Build PAPERGUARD Report</span></li>
+<li><strong>Result.</strong> A readable result for the person who uploaded it. <span class="date">Build Form Result → Form</span></li>
+</ol>
+<h2>What I found interesting</h2>
+<p>No LLM, on purpose. Margins and fonts have right answers and code checks them the same way every time. A model would only add cost and variability. Where the answer is genuinely unclear, the report says so and hands it to a person instead of guessing.</p>
+<h2>An example</h2>
+<p class="date">One test document</p>
+<pre><code>RESULT: 7/18 requirements passed
+
+• Abstract word count
+  expected 150–300 · detected 63
+• Body font family
+  expected Times New Roman · detected Arial</code></pre>
 <p><a href="https://github.com/zayzyyazy/n8n-paperguard-document-validator">Code and notes on GitHub</a></p>

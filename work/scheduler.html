@@ -1,0 +1,46 @@
+---
+layout: default
+title: Appointment Scheduler
+---
+<p><a href="/">← Zara Selim</a></p>
+<h1>Appointment Scheduler</h1>
+<p>An outbound voice agent that turns a spoken “yes” into a real calendar booking, and only confirms once the booking exists.</p>
+<p class="date">Production work · proof of concept proven end to end</p>
+<h2>The problem</h2>
+<p>Production call review kept showing callers interested in a consultation appointment, but the answer was an email or a callback promise: someone should follow up. A voice agent that only collects interest leaves the work undone, and one that confirms too early creates appointments that don't exist.</p>
+<h2>How it works</h2>
+<p>An outbound Leaping flow. A consultation dialogue decides whether the caller wants an appointment, a deterministic function stage calls create_appointment with field-bound arguments, and a junction checks appointment_created before anything is confirmed. Behind the tool, the backend handled availability, re-checked it right before booking, created the appointment and returned success or failure.</p>
+<figure><a href="/assets/img/va-scheduler-leaping.webp"><img src="/assets/img/va-scheduler-leaping.webp" alt="The real outbound scheduling workflow in Leaping Studio, heavily redacted: start, get_now, consultation and appointment-choice dialogues, appointment function, result junction, success field setters and completion, with numbered markers." loading="lazy"></a><figcaption>The real Leaping Studio canvas, cropped and heavily redacted. Prompt bodies and identifying wording are removed.</figcaption></figure>
+<ol>
+<li><strong>Start.</strong> An outbound call with structured caller, customer and call fields. <span class="date">Agent Setup → Start</span></li>
+<li><strong>Time context.</strong> Current time, so the agent can understand date language. <span class="date">Function: get_now</span></li>
+<li><strong>Consultation.</strong> Does the caller want a consultation appointment? <span class="date">Dialogue → termin · kein-interesse</span></li>
+<li><strong>Appointment choice.</strong> Book, no appointment, or a technical problem. <span class="date">Dialogue → kein-termin · termin-buchen · technischer-fehler</span></li>
+<li><strong>No-appointment exit.</strong> Confirms the caller really doesn't want one. No calendar task is created. <span class="date">Dialogue: Kein Termin bestätigen → zurueck-zur-termin · kein-termin-bestaetigt</span></li>
+<li><strong>Booking tool.</strong> Arguments come from fields: name, phone, reason, call_id, session_id, customer_id. <span class="date">Function stage (label redacted; create_appointment in the export)</span></li>
+<li><strong>Check the result.</strong> The conversation can't decide this. The tool result does. <span class="date">Junction: field(appointment_created) == true</span></li>
+<li><strong>Success path only.</strong> Set only after the booking actually exists. <span class="date">Field Setter: leaping_conversation_usecase_successful = true</span></li>
+<li><strong>Failure path.</strong> No confirmation is spoken when the tool fails. <span class="date">Junction False · technischer-fehler → Field Setter (redacted)</span></li>
+<li><strong>Close.</strong> An auditable final state for every call. <span class="date">Scripted: goodbye · Field Setter: leaping_conversation_completed = true → End</span></li>
+</ol>
+<h2>What I built</h2>
+<ul>
+<li>Built the consultation-to-booking path in Leaping, with no-interest and no-appointment exits so the workflow wouldn't create false calendar tasks.</li>
+<li>Connected a deterministic appointment function stage and mapped caller, phone, customer, call, session, reason and current-time context into structured tool arguments.</li>
+<li>Separated “caller agreed” from “appointment created”, and set success/completion fields only after the booking path.</li>
+<li>Proved the path end to end as a proof of concept, with calendar creation and notification. Production hardening is kept out of the public repo.</li>
+</ul>
+<h2>What I found interesting</h2>
+<p>The hard part wasn't date small talk. It was keeping speech aligned with system state: the model handles conversation and date language, but calendar state stays deterministic, and the agent can't say “you're booked” until the tool says so.</p>
+<h2>An example</h2>
+<p class="date">From the public reconstruction · booking result</p>
+<pre><code>// tool succeeded
+{ &quot;bookingStatus&quot;: &quot;confirmed&quot;, &quot;usecaseSuccessful&quot;: true,
+  &quot;messagePolicy&quot;: &quot;confirm only after tool success&quot; }
+
+// tool failed or wasn't called
+{ &quot;bookingStatus&quot;: &quot;not_confirmed&quot;, &quot;usecaseSuccessful&quot;: false }</code></pre>
+<h2>Screenshots</h2>
+<figure><a href="/assets/img/va-scheduler-bindings.webp"><img src="/assets/img/va-scheduler-bindings.webp" alt="Sanitized appointment tool binding: name, phone, reason, call_id, session_id and customer_id bound to Leaping fields or literals." loading="lazy"></a><figcaption>Sanitized from the real export: the booking tool gets structured arguments from Leaping fields, not from the transcript.</figcaption></figure>
+<figure><a href="/assets/img/va-scheduler-topology.webp"><img src="/assets/img/va-scheduler-topology.webp" alt="Stage list rendered from a Leaping export: consultation dialogues, create_appointment function, exits, success and completion field setters." loading="lazy"></a><figcaption>Stage list rendered from a real Leaping JSON export (not a UI screenshot).</figcaption></figure>
+<p><a href="https://github.com/zayzyyazy/voice-agent-appointment-scheduler">Code and notes on GitHub</a></p>

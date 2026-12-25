@@ -12,4 +12,31 @@ title: Waybill
 <h2>What I built</h2>
 <ul><li>The n8n workflow: Shopify order lookup, carrier response normalization, Google Drive document check and order roll-up.</li><li>The JavaScript rule set, with issue codes and recommended actions for each status.</li><li>A separate carrier-error branch and smoke tests for the exported logic.</li></ul>
 <p>I used readable rules because the checks depend on defined requirements and observable evidence. The workflow currently has no equivalent recovery path for Shopify or Drive failures.</p>
+<h2>The problem</h2>
+<p>Checking an order by hand means looking it up in Shopify, in the carrier's tracking and in a folder of delivery documents, then deciding which source to trust when they disagree. It's slow, repetitive, and the judgment calls end up in someone's head.</p>
+<h2>How it works</h2>
+<p>An n8n workflow that pulls fulfilments from Shopify, matches carrier tracking by tracking number, searches Google Drive for proof of delivery or customs documents when the rules require it, and rolls everything up into one status per order: HEALTHY, WATCH or EXCEPTION, with issue codes and a recommended action.</p>
+<ol>
+<li><strong>Order form.</strong> A form trigger takes the order to check. <span class="date">WAYBILL — Order Intelligence</span></li>
+<li><strong>Shopify.</strong> Client-credentials token, then an Admin GraphQL query. <span class="date">Get Shopify Access Token → Get WAYBILL Orders</span></li>
+<li><strong>Extract shipments.</strong> Tracked fulfilments from tagged orders. <span class="date">Extract Shipments</span></li>
+<li><strong>Carrier lookup.</strong> REST call with retries, and separate success and error outputs. <span class="date">Get Carrier Tracking</span></li>
+<li><strong>Carrier error branch.</strong> A failed call becomes WATCH + RETRY_CARRIER instead of a silent gap. <span class="date">Normalize Carrier Error</span></li>
+<li><strong>Evaluate.</strong> Match by tracking number; apply the shipment rules. <span class="date">Merge Shipment + Carrier State → Evaluate Shipment</span></li>
+<li><strong>Document check?.</strong> Only shipments that need POD or customs evidence go to Drive. <span class="date">Prepare Document Check → Document Check Required?</span></li>
+<li><strong>Drive lookup.</strong> A missing required document becomes EXCEPTION. <span class="date">Search Supporting Documents → Evaluate Document Result → Apply Document Decision</span></li>
+<li><strong>Rejoin.</strong> Every path, including failures, merges before the roll-up. <span class="date">Rejoin Shipment Results · Rejoin Carrier Errors</span></li>
+<li><strong>Roll up.</strong> The highest shipment severity sets the order state. <span class="date">Roll Up Order State</span></li>
+<li><strong>Response.</strong> The form returns status, issue codes and recommended actions. <span class="date">Build WAYBILL Response → Select Requested Order → Result</span></li>
+</ol>
+<h2>What I found interesting</h2>
+<p>It deliberately uses no AI. These are questions with right answers, so they're handled by rules you can read. Every status carries the reasons that caused it, and the repository documents where the workflow still falls short, e.g. Shopify and Drive failures don't yet have an equivalent recovery path.</p>
+<h2>An example</h2>
+<p class="date">Generated output for a synthetic order</p>
+<pre><code>{
+  &quot;status&quot;: &quot;EXCEPTION&quot;,
+  &quot;issues&quot;: [&quot;POD_DOCUMENT_MISSING&quot;],
+  &quot;recommended_actions&quot;: [&quot;CREATE_SUPPORT_TASK&quot;],
+  &quot;requires_attention&quot;: true
+}</code></pre>
 <p><a href="https://github.com/zayzyyazy/n8n-waybill-reconciliation">Code and notes on GitHub</a></p>

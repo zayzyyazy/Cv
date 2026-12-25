@@ -1,0 +1,42 @@
+---
+layout: default
+title: Incident Room
+---
+<p><a href="/">← Zara Selim</a></p>
+<h1>Incident Room</h1>
+<p>The customer was told it worked. Did it actually work?</p>
+<p class="date">Team hackathon project · deployed demo</p>
+<h2>The problem</h2>
+<p>AI support and voice agents can confidently tell a customer “your order is placed” while the tool call behind it did nothing. The conversation looks successful; the backend shows a no-op. Nobody notices until the customer does.</p>
+<h2>How it works</h2>
+<p>An investigation desk that captures a failed interaction as structured evidence in three layers (the conversation, the tool calls and side effects, and the customer context), then runs investigation agents that look at those layers separately before a judge compares them and writes a report.</p>
+<h3>Conceptual flow</h3>
+<ol>
+<li><strong>Failed chat or imported call</strong> </li>
+<li><strong>Three-layer evidence</strong> conversation · execution · customer</li>
+<li><strong>Conversation agents see what the customer heard</strong> </li>
+<li><strong>Execution agents see tool traces + side effects</strong> </li>
+<li><strong>Claim vs. what actually happened</strong> e.g. noop_side_effect</li>
+<li><strong>Cause finding + PDF report for a person</strong> </li>
+</ol>
+<p class="date">A simplified view of the investigation. The real system runs several agents in Band rooms with fallbacks.</p>
+<h2>What I built</h2>
+<ul>
+<li>Built with a teammate for the Band of Agents Hackathon. I started the project and worked mainly on the investigation side.</li>
+<li>The three-layer evidence model and the contradiction analysis between what was said and what the tools did.</li>
+<li>The multi-room investigation flow, the incident and evidence views, and the audit report output.</li>
+</ul>
+<h2>What I found interesting</h2>
+<p>Evidence is split before anyone interprets it: agents reading the transcript don't see the tool trace, and vice versa. That keeps the conversation from talking the investigation into believing it worked.</p>
+<h2>An example</h2>
+<p class="date">Customer heard success; tool trace says otherwise</p>
+<pre><code>Assistant: &quot;Great news, I've placed your order.&quot;
+
+{
+  &quot;orderPlaced&quot;: false,
+  &quot;sideEffectCreated&quot;: false,
+  &quot;failureClass&quot;: &quot;noop_side_effect&quot;
+}</code></pre>
+<h2>Screenshots</h2>
+<figure><a href="/assets/img/incident-timeline.webp"><img src="/assets/img/incident-timeline.webp" alt="Incident Room timeline for a demo call: the agent confirms a rescheduled appointment, but the reschedule tool returned a 503 and no appointment or CRM record was created." loading="lazy"></a><figcaption>From the app, with a fictional demo call: the agent says “you're rescheduled”, the tool returned a 503, and nothing was created.</figcaption></figure>
+<p><a href="https://github.com/zayzyyazy/Incident-Room">Code and notes on GitHub</a> · <a href="https://incident-room.vercel.app">Demo</a></p>

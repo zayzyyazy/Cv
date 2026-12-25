@@ -1,0 +1,31 @@
+---
+layout: default
+title: AI Call QA Cockpit
+---
+<p><a href="/">← Zara Selim</a></p>
+<h1>AI Call QA Cockpit</h1>
+<p>A desktop workspace for reviewing support calls, where AI drafts the analysis and a reviewer owns it.</p>
+<p class="date">Desktop app · later evolved into a domain-specific version</p>
+<h2>The problem</h2>
+<p>Improving a voice or support agent means listening to calls, writing down what went wrong, and noticing when the same problem keeps coming back. Usually that lives in scattered notes, and patterns across calls get lost.</p>
+<h2>How it works</h2>
+<p>A desktop app that imports call recordings, transcribes them, drafts an analysis (caller intent, call result, main issue, likely root cause), and lets a reviewer correct it, pin evidence to moments in the call, and link issues across calls. Experiments track which prompt or workflow change was tried for which issue.</p>
+<h3>Conceptual flow</h3>
+<ol>
+<li><strong>Call recording</strong> copied into app storage</li>
+<li><strong>Speech-to-text</strong> </li>
+<li><strong>Intent, result, issue, root cause</strong> a draft, not a verdict</li>
+<li><strong>Reviewer edits the analysis, pins evidence moments</strong> </li>
+<li><strong>Issues linked across calls</strong> </li>
+<li><strong>Experiments + meeting-ready summaries</strong> </li>
+</ol>
+<p class="date">A simplified overview of the app's review loop, not a diagram of the code. No screenshots: the app is built to hold real call recordings.</p>
+<h2>What I built</h2>
+<ul>
+<li>The app itself: Tauri 2 shell, React/TypeScript interface and Rust side.</li>
+<li>The call ingest and draft pipeline, the call-review prompt and the editable AI analysis.</li>
+<li>The issue, evidence and experiment model that ties findings back to specific calls.</li>
+</ul>
+<h2>What I found interesting</h2>
+<p>The AI output is treated as a starting point a reviewer corrects, not as the answer. The value is in the evidence trail: which moment in which call shows the problem, and what was changed because of it. It later became the base for a more domain-specific version.</p>
+<p><a href="https://github.com/zayzyyazy/ai-call-qa-cockpit">Code and notes on GitHub</a></p>
