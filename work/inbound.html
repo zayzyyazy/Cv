@@ -9,6 +9,7 @@ title: Inbound Voice Operations
 <p>A voice agent for incoming support calls that may only act after verification, and may only claim what a function actually did.</p>
 <p class="box-meta"><b>My part:</b> Previous job. Routing, verification, debugging and QA.<br><b>Built with:</b> a voice agent workflow platform, function calls, MCP and backend components, regression tests</p>
 <ul>
+<li><a href="#why-i-built-it"><img src="/assets/img/px-bulb.svg" alt="">Why I built it</a></li>
 <li><a href="#what-happens-before-an-action"><img src="/assets/img/px-page.svg" alt="">What happens before an action</a></li>
 <li><a href="#what-counts-as-done"><img src="/assets/img/px-page.svg" alt="">What counts as done</a></li>
 <li><a href="#my-part"><img src="/assets/img/px-hand.svg" alt="">My part</a></li>
@@ -22,6 +23,8 @@ title: Inbound Voice Operations
 </ul>
 </div>
 </nav>
+<h2 id="why-i-built-it">Why I built it <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+<p>When I joined the company, the voice agent could take requests and write them into a ticket. I started building functions, connecting things and making it more capable: it could change boxes, check delivery times, pause and reactivate them, and much more. I had some mentorship in the first two months, and after that it became my own project.</p>
 <p>A voice agent can sound helpful while quietly doing the wrong thing. A caller asks for a ticket, the agent says it is done, but the ticket function never returned success.</p>
 <h2 id="what-happens-before-an-action">What happens before an action <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Tuning the prompt one bad call at a time did not address this problem. The agent handles the conversation, but sensitive steps are routed through state, verification, functions and deterministic exits. When verification fails, the protected action is blocked and the caller can be routed to another step.</p>

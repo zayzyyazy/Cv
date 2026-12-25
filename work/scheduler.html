@@ -9,6 +9,7 @@ title: Appointment Scheduler
 <p>An outbound voice agent that books a consultation and only confirms once the booking exists.</p>
 <p class="box-meta"><b>My part:</b> Previous job. The consultation-to-booking path, proven end to end as a proof of concept.<br><b>Built with:</b> a voice agent workflow platform, function stages, a calendar backend<br><b>Status:</b> Production work · proof of concept proven end to end</p>
 <ul>
+<li><a href="#why-i-built-it"><img src="/assets/img/px-bulb.svg" alt="">Why I built it</a></li>
 <li><a href="#the-problem"><img src="/assets/img/px-folder.svg" alt="">The problem</a></li>
 <li><a href="#how-it-works"><img src="/assets/img/px-mac.svg" alt="">How it works</a></li>
 <li><a href="#what-i-built"><img src="/assets/img/px-hand.svg" alt="">What I built</a></li>
@@ -20,6 +21,8 @@ title: Appointment Scheduler
 </ul>
 </div>
 </nav>
+<h2 id="why-i-built-it">Why I built it <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+<p>I built the whole outbound agent workflow and the outbound dashboard. So that the agent could book appointments, I wrote a Google script connected to Google Calendar. It first checks the free slots against when people actually work, and then saves the appointment.</p>
 <h2 id="the-problem">The problem <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Production call review kept showing callers interested in a consultation appointment, but the answer was an email or a callback promise: someone should follow up. A voice agent that only collects interest leaves the work undone, and one that confirms too early creates appointments that don't exist.</p>
 <h2 id="how-it-works">How it works <a class="top" href="#top" aria-label="Back to top">▲</a></h2>

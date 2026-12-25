@@ -9,6 +9,7 @@ title: Call control centers
 <p>Two dashboards around a voice agent: one decides who gets called, the other lists what a person still has to do after a call.</p>
 <p class="box-meta"><b>My part:</b> Previous job. Calling rules, a work queue and evidence for every result.<br><b>Built with:</b> Node.js, React, SQLite, a voice-agent platform API</p>
 <ul>
+<li><a href="#why-i-built-it"><img src="/assets/img/px-bulb.svg" alt="">Why I built it</a></li>
 <li><a href="#before-the-call"><img src="/assets/img/px-phone.svg" alt="">Before the call</a></li>
 <li><a href="#the-rules-the-dialer-keeps"><img src="/assets/img/px-page.svg" alt="">The rules the dialer keeps</a></li>
 <li><a href="#a-walk-through-the-outbound-dashboard"><img src="/assets/img/px-mac.svg" alt="">A walk through the outbound dashboard</a></li>
@@ -19,6 +20,9 @@ title: Call control centers
 </ul>
 </div>
 </nav>
+<h2 id="why-i-built-it">Why I built it <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+<p>It was really hard to see call outcomes and attempts, or to schedule calls easily with groups from the voice platform. So I built a scheduler for the outbound calls: start them, schedule them, and see how many attempts there were and how the last call ended. It used the platform's API to make sense of transcripts, functions and what the customer wanted.</p>
+<p>For inbound calls, a plain dashboard wasn't enough to know what had gone wrong and what the customer service team should do to put it right. So I built one that shows the next step to take, based on what went wrong and on the transcript or function results.</p>
 <h2 id="before-the-call">Before the call <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Staff select who to call, review the list and explicitly start it. A background worker places one call at a time. Eligibility is checked again before dialing, taking into account do-not-call requests, previous attempts, appointments, shared numbers and callback timing.</p>
 <figure><a href="/assets/img/call-approved-demo.png"><img src="/assets/img/call-approved-demo.png" alt="An approved synthetic call list with zero calls made and two waiting."></a><figcaption>Isolated demo of the scheduling interface with synthetic data. Approval and starting dispatch are separate steps.</figcaption></figure>
