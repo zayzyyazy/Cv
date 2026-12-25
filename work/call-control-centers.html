@@ -4,13 +4,29 @@ title: Call control centers
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>Call control centers</h1>
+<nav class="box" id="top" aria-label="Summary and sections">
+<p class="box-title"><span>In short</span></p>
+<div class="box-body">
+<p>Two dashboards around a voice agent: one decides who gets called, the other lists what a person still has to do after a call.</p>
+<p class="box-meta"><b>My part:</b> Previous job. Calling rules, a work queue and evidence for every result.<br><b>Built with:</b> Node.js, React, SQLite, a voice-agent platform API</p>
+<ul>
+<li><a href="#before-the-call"><img src="/assets/img/px-phone.svg" alt="">Before the call</a></li>
+<li><a href="#the-rules-the-dialer-keeps"><img src="/assets/img/px-page.svg" alt="">The rules the dialer keeps</a></li>
+<li><a href="#a-walk-through-the-outbound-dashboard"><img src="/assets/img/px-mac.svg" alt="">A walk through the outbound dashboard</a></li>
+<li><a href="#after-the-call"><img src="/assets/img/px-phone.svg" alt="">After the call</a></li>
+<li><a href="#a-walk-through-the-inbound-dashboard"><img src="/assets/img/px-mac.svg" alt="">A walk through the inbound dashboard</a></li>
+<li><a href="#the-rules-behind-it"><img src="/assets/img/px-page.svg" alt="">The rules behind it</a></li>
+<li><a href="#built-with"><img src="/assets/img/px-floppy.svg" alt="">Built with</a></li>
+</ul>
+</div>
+</nav>
 <p>From my previous job. Two systems around a voice agent: one controls who gets called, the other finds what still needs to be done after a call.</p>
-<h2>Before the call</h2>
+<h2 id="before-the-call">Before the call <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Staff select who to call, review the list and explicitly start it. A background worker places one call at a time. Eligibility is checked again before dialing, taking into account do-not-call requests, previous attempts, appointments, shared numbers and callback timing.</p>
 <figure><a href="/assets/img/call-approved-demo.png"><img src="/assets/img/call-approved-demo.png" alt="An approved synthetic call list with zero calls made and two waiting."></a><figcaption>Isolated demo of the scheduling interface with synthetic data. Approval and starting dispatch are separate steps.</figcaption></figure>
 <p>An appointment counts as booked when the booking function confirms it. If a call result is lost or unclear, the list pauses. It avoids an automatic second attempt, at the cost of waiting for staff to resolve the uncertainty.</p>
 <figure><a href="/assets/img/call-hold-demo.png"><img src="/assets/img/call-hold-demo.png" alt="A synthetic uncertain call with a confirmation before releasing the queue."></a><figcaption>Isolated demo. The uncertain call requires an explicit decision before the queue can continue.</figcaption></figure>
-<h3>The rules the dialer keeps</h3>
+<h3 id="the-rules-the-dialer-keeps">The rules the dialer keeps <a class="top" href="#top" aria-label="Back to top">▲</a></h3>
 <ul>
 <li>One outbound call at a time, across all lists.</li>
 <li>Calls only happen inside a set calling window, and never on public holidays in the region.</li>
@@ -20,7 +36,7 @@ title: Call control centers
 <li>A request with an unclear outcome is never sent again.</li>
 <li>Pause, emergency stop and the dispatch lock survive a restart. A running call is never cut off.</li>
 </ul>
-<h3>A walk through the outbound dashboard</h3>
+<h3 id="a-walk-through-the-outbound-dashboard">A walk through the outbound dashboard <a class="top" href="#top" aria-label="Back to top">▲</a></h3>
 <p class="date">The screenshots below are the real dashboards running on my own copy with invented customers. Company and agent names are removed. The interface is in German, because the staff who used it work in German.</p>
 <figure><a href="/assets/img/cc-out-home.png"><img src="/assets/img/cc-out-home.png" alt="Overview." loading="lazy"></a><figcaption>Overview. Each customer is counted once, so staff see how many were reached, how many booked and who still needs something. The call attempts are counted separately underneath. Every number opens the matching customers.</figcaption></figure>
 <figure><a href="/assets/img/cc-out-customers.png"><img src="/assets/img/cc-out-customers.png" alt="Customer list." loading="lazy"></a><figcaption>Customer list. One row holds the number of attempts, the last call, what the system concluded, the appointment and the next step. The last column says whether this person may be called at all.</figcaption></figure>
@@ -28,17 +44,17 @@ title: Call control centers
 <figure><a href="/assets/img/cc-out-plan.png"><img src="/assets/img/cc-out-plan.png" alt="Planning calls." loading="lazy"></a><figcaption>Planning calls. Staff pick people, or take everyone who is currently callable, then review the list before starting. The voice agent calls them one after another, never all at once.</figcaption></figure>
 <figure><a href="/assets/img/cc-out-appointments.png"><img src="/assets/img/cc-out-appointments.png" alt="Appointments." loading="lazy"></a><figcaption>Appointments. It separates bookings made by the voice agent from ones arranged by hand, and shows whether each has been checked against the calendar.</figcaption></figure>
 <figure><a href="/assets/img/cc-out-settings.png"><img src="/assets/img/cc-out-settings.png" alt="Settings." loading="lazy"></a><figcaption>Settings. Calling hours and weekdays can be changed here. Safety rules that only change on the server are marked as fixed, and there is an emergency stop for all lists.</figcaption></figure>
-<h2>After the call</h2>
+<h2 id="after-the-call">After the call <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Finished calls are imported read-only and split into individual requests. Function results, tickets and transfers provide evidence for each request. One call can therefore contain both a finished request and one that still needs a person.</p>
 <p>For example, suppose a caller makes two requests. The first is handed off successfully. The second requires a ticket, but its creation fails. The first can be marked handled while the second remains open. Repeat calls about the same issue can join one case.</p>
 <figure><a href="/assets/img/outbound-overview.png"><img src="/assets/img/outbound-overview.png" alt="Call overview grouping outcomes and follow-up work."></a><figcaption>Existing interface screenshot, using made-up training data.</figcaption></figure>
-<h3>A walk through the inbound dashboard</h3>
+<h3 id="a-walk-through-the-inbound-dashboard">A walk through the inbound dashboard <a class="top" href="#top" aria-label="Back to top">▲</a></h3>
 <p class="date">The screenshots below are the real dashboards running on my own copy with invented customers. Company and agent names are removed. The interface is in German, because the staff who used it work in German.</p>
 <figure><a href="/assets/img/cc-in-check.png"><img src="/assets/img/cc-in-check.png" alt="The work queue." loading="lazy"></a><figcaption>The work queue. Each row is one request, not one call, with what the caller said, when, and the suggested next step. New work and items that only need checking are kept apart.</figcaption></figure>
 <figure><a href="/assets/img/cc-in-detail.png"><img src="/assets/img/cc-in-detail.png" alt="One task." loading="lazy"></a><figcaption>One task. It quotes the caller, says what is still open (here: no ticket could be proven for the call) and what to do next. The transcript excerpt and what the voice agent did are one click away.</figcaption></figure>
 <figure><a href="/assets/img/cc-in-interest.png"><img src="/assets/img/cc-in-interest.png" alt="Interest in another service." loading="lazy"></a><figcaption>Interest in another service. When a caller mentions it during a support call, it lands in its own list so it does not get buried under complaints.</figcaption></figure>
 <figure><a href="/assets/img/cc-in-tech.png"><img src="/assets/img/cc-in-tech.png" alt="Numbers for the team." loading="lazy"></a><figcaption>Numbers for the team. What callers wanted, what the voice agent finished itself, what was handed over, and what still needs a person, with missing tickets and callback requests counted separately.</figcaption></figure>
-<h3>The rules behind it</h3>
+<h3 id="the-rules-behind-it">The rules behind it <a class="top" href="#top" aria-label="Back to top">▲</a></h3>
 <ul>
 <li>It only reads from the outside. It places no calls and writes nothing to the customer system.</li>
 <li>No call content is sent to an AI service. Requests are detected with pattern matching.</li>
@@ -46,5 +62,5 @@ title: Call control centers
 <li>Notes, assignment, priority and closing survive a new analysis of the same call.</li>
 </ul>
 <p>The follow-up rules are designed to trace decisions back to evidence. See <a href="/work/inbound.html">Inbound voice operations</a> for the verification and QA work inside the call.</p>
-<h2>Built with</h2>
+<h2 id="built-with">Built with <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Node.js, React, SQLite and a voice-agent platform API. The dashboard and outbound worker run as separate processes.</p>

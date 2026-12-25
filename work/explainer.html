@@ -4,11 +4,27 @@ title: Project Explainer OS
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>Project Explainer OS</h1>
+<nav class="box" id="top" aria-label="Summary and sections">
+<p class="box-title"><span>In short</span></p>
+<div class="box-body">
+<p>Drop in a code folder and get what it does, how to run it and what to watch out for.</p>
+<p class="box-meta"><b>My part:</b> The whole app.<br><b>Built with:</b> Next.js, React, TypeScript, LLM APIs</p>
+<ul>
+<li><a href="#the-problem"><img src="/assets/img/px-folder.svg" alt="">The problem</a></li>
+<li><a href="#how-it-works"><img src="/assets/img/px-mac.svg" alt="">How it works</a></li>
+<li><a href="#what-i-built"><img src="/assets/img/px-hand.svg" alt="">What I built</a></li>
+<li><a href="#what-i-found-interesting"><img src="/assets/img/px-bulb.svg" alt="">What I found interesting</a></li>
+<li><a href="#an-example"><img src="/assets/img/px-page.svg" alt="">An example</a></li>
+<li><a href="#screenshots"><img src="/assets/img/px-picture.svg" alt="">Screenshots</a></li>
+<li><a href="https://github.com/zayzyyazy/project-explainer"><img src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></li>
+</ul>
+</div>
+</nav>
 <p>You inherited a repo. Now what? Drop in a folder and get what it does, how to run it, and what to watch out for.</p>
 <p class="date">Working app · runs locally with your own API key</p>
-<h2>The problem</h2>
+<h2 id="the-problem">The problem <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Someone hands you a codebase: a contractor handoff, a bought product, your own project from six months ago. The README is vague, nobody knows which env vars matter, and a generic AI chat gives you a fluffy summary instead of answers you can check.</p>
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>A web app where you upload a project folder or ZIP (or pick one of three deliberately messy sample repos). It scans the README, configs and priority source files, pulls hard facts out with deterministic extractors, classifies what kind of project it is, and only then asks a model for a structured report: what it is, the stack, how it's built, how to run it, and the risks. Each section can be expanded with code-grounded follow-ups.</p>
 <h3>System overview</h3>
 <ol>
@@ -20,16 +36,16 @@ title: Project Explainer OS
 <li><strong>Report cards, Expand, Ask AI</strong> expand-context.ts: grounded on scanned snippets</li>
 </ol>
 <p class="date">Simplified, but each step corresponds to a real module in the repository's lib/ folder.</p>
-<h2>What I built</h2>
+<h2 id="what-i-built">What I built <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <ul>
 <li>The whole app: the upload flow, the README-first scanner with its file and size caps, and the deterministic extractors.</li>
 <li>The archetype classifier, the report prompt and schema (including a “README vs reality” field), and the report normalization.</li>
 <li>The card report UI with Expand and Ask AI, plus three intentionally messy sample repos to test it against.</li>
 <li>An earlier desktop version (Tauri, Rust, Claude API, SQLite library) that it grew out of.</li>
 </ul>
-<h2>What I found interesting</h2>
+<h2 id="what-i-found-interesting">What I found interesting <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>The model doesn't get to guess first. Routes, env vars, scripts and dependencies are extracted from the code before the LLM writes anything, and the report has to say where the README oversells what the code actually ships.</p>
-<h2>An example</h2>
+<h2 id="an-example">An example <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p class="date">Report excerpt for the bundled “Webhook Worker” sample</p>
 <pre><code>WATCH OUT · Risks &amp; gaps
 • No tests for webhook signature verification
@@ -38,7 +54,7 @@ title: Project Explainer OS
 
 ASK WHOEVER BUILT THIS
 • What happens when Redis is down?</code></pre>
-<h2>Screenshots</h2>
+<h2 id="screenshots">Screenshots <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <figure><a href="/assets/img/explainer-report-full.webp"><img src="/assets/img/explainer-report.webp" alt="Project Explainer report for the Webhook Worker sample: what it is, tech stack, structure and data flow, run and deploy, risks and gaps." loading="lazy"></a><figcaption>The report for one of the bundled sample repos. Click to see the full page.</figcaption></figure>
 <figure><a href="/assets/img/explainer-workspace.webp"><img src="/assets/img/explainer-workspace.webp" alt="Project Explainer project desk: three sample repos and a folder or ZIP upload area." loading="lazy"></a><figcaption>The project desk: try a sample or upload a folder / ZIP.</figcaption></figure>
 <p><a href="https://github.com/zayzyyazy/Project-explainer2">Code and notes on GitHub</a> · <a href="https://github.com/zayzyyazy/project-explainer">Earlier desktop version</a></p>

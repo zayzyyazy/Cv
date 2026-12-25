@@ -18,7 +18,7 @@ window.PROJECTS = [
     family: "voice",
     number: "01",
     title: "Inbound Voice Operations",
-    category: "Voice agents · Leaping",
+    category: "Voice agents · workflows",
     tagline: "An inbound voice agent moved from prompt-controlled behaviour to a system that can be verified, tested and trusted.",
     focus: "Routing · verification · tools · recovery · QA",
     status: "Production work · sanitized public case study",
@@ -29,13 +29,13 @@ window.PROJECTS = [
     problem:
       "A voice agent handling inbound operational calls can sound helpful while doing the wrong thing: skipping verification, calling functions in the wrong order, promising a ticket that was never created, or answering a delivery question from guesswork. Tuning the prompt one bad call at a time doesn't fix that.",
     system:
-      "A Leaping workflow where the agent handles the conversation but sensitive steps run through state, functions and deterministic exits: intent routing, customer lookup, verification (phone + birthday, postal/address, or an insurance-number fallback), then function-backed status, update, ticket and transfer actions. Around it, a QA process that checks what the agent said against what the functions actually did.",
+      "A workflow where the agent handles the conversation but sensitive steps run through state, functions and deterministic exits: intent routing, customer lookup, verification (phone + birthday, postal/address, or an insurance-number fallback), then function-backed status, update, ticket and transfer actions. Around it, a QA process that checks what the agent said against what the functions actually did.",
     workflow: {
-      src: "/assets/img/va-inbound-leaping.webp", w: 1600, h: 1370,
-      full: "/assets/img/va-inbound-leaping.webp", fw: 1600, fh: 1370,
-      alt: "The real inbound Leaping Studio workflow, redacted: helper functions, customer lookup, open-case check, intent classification dialogue, intent field setters and verification method routing, with numbered markers.",
-      caption: "The real Leaping Studio canvas, cropped and redacted. Prompt text and identifying wording are removed.",
-      platform: "Leaping",
+      src: "/assets/img/va-inbound-workflow.webp", w: 1600, h: 1370,
+      full: "/assets/img/va-inbound-workflow.webp", fw: 1600, fh: 1370,
+      alt: "The real inbound voice agent workflow, redacted: helper functions, customer lookup, open-case check, intent classification dialogue, intent field setters and verification method routing, with numbered markers.",
+      caption: "The real workflow canvas, cropped and redacted. Prompt text and identifying wording are removed.",
+      platform: "Workflow",
       stages: [
         { x: 1.4, y: 15.0, title: "Helpers", nodes: "Function: get_now · Function: clean_phone_number", note: "Current time, and the caller's number cleaned before any lookup." },
         { x: 29.4, y: 8.2, title: "Customer lookup", nodes: "Function: get_… (name redacted)", note: "Phone-based lookup can prefill candidate customer context." },
@@ -73,7 +73,7 @@ window.PROJECTS = [
       { src: "/assets/img/va-inbound-regression.webp", w: 1048, h: 999, alt: "Regression sheet: 58 tests, 35 P0, release-gate rules per change type, and issue classes such as VER-SKIP, TICKET-MISSING and TRANSFER-MISSING.", caption: "The regression gate: which tests must rerun for which kind of change, and the issue classes they map to." },
       { src: "/assets/img/va-inbound-call-debug.webp", w: 1440, h: 1000, alt: "Redacted call review: findings with timestamps, main issue, rating and a generated review object.", caption: "Reviewing a single call: confirmed findings, main issue and a structured review object." }
     ],
-    stack: ["Leaping (dialogue, switch, junction, field setter, function, transfer stages)", "Function / tool calls", "MCP / backend components", "Call-export analysis", "Regression testing"],
+    stack: ["Voice agent workflow platform (dialogue, switch, junction, field setter, function, transfer stages)", "Function / tool calls", "MCP / backend components", "Call-export analysis", "Regression testing"],
     repo: "https://github.com/zayzyyazy/voice-agent-inbound-operations",
     demo: null
   },
@@ -82,7 +82,7 @@ window.PROJECTS = [
     family: "voice",
     number: "02",
     title: "Appointment Scheduler",
-    category: "Voice agents · Leaping",
+    category: "Voice agents · workflows",
     tagline: "An outbound voice agent that turns a spoken “yes” into a real calendar booking, and only confirms once the booking exists.",
     focus: "Outbound · field binding · calendar tool · confirm on success",
     status: "Production work · proof of concept proven end to end",
@@ -92,13 +92,13 @@ window.PROJECTS = [
     problem:
       "Production call review kept showing callers interested in a consultation appointment, but the answer was an email or a callback promise: someone should follow up. A voice agent that only collects interest leaves the work undone, and one that confirms too early creates appointments that don't exist.",
     system:
-      "An outbound Leaping flow. A consultation dialogue decides whether the caller wants an appointment, a deterministic function stage calls create_appointment with field-bound arguments, and a junction checks appointment_created before anything is confirmed. Behind the tool, the backend handled availability, re-checked it right before booking, created the appointment and returned success or failure.",
+      "An outbound workflow. A consultation dialogue decides whether the caller wants an appointment, a deterministic function stage calls create_appointment with field-bound arguments, and a junction checks appointment_created before anything is confirmed. Behind the tool, the backend handled availability, re-checked it right before booking, created the appointment and returned success or failure.",
     workflow: {
-      src: "/assets/img/va-scheduler-leaping.webp", w: 1444, h: 1142,
-      full: "/assets/img/va-scheduler-leaping.webp", fw: 1444, fh: 1142,
-      alt: "The real outbound scheduling workflow in Leaping Studio, heavily redacted: start, get_now, consultation and appointment-choice dialogues, appointment function, result junction, success field setters and completion, with numbered markers.",
-      caption: "The real Leaping Studio canvas, cropped and heavily redacted. Prompt bodies and identifying wording are removed.",
-      platform: "Leaping",
+      src: "/assets/img/va-scheduler-workflow.webp", w: 1444, h: 1142,
+      full: "/assets/img/va-scheduler-workflow.webp", fw: 1444, fh: 1142,
+      alt: "The real outbound scheduling workflow, heavily redacted: start, get_now, consultation and appointment-choice dialogues, appointment function, result junction, success field setters and completion, with numbered markers.",
+      caption: "The real workflow canvas, cropped and heavily redacted. Prompt bodies and identifying wording are removed.",
+      platform: "Workflow",
       stages: [
         { x: 13.9, y: 32.0, title: "Start", nodes: "Agent Setup → Start", note: "An outbound call with structured caller, customer and call fields." },
         { x: 11.4, y: 38.5, title: "Time context", nodes: "Function: get_now", note: "Current time, so the agent can understand date language." },
@@ -107,13 +107,13 @@ window.PROJECTS = [
         { x: 22.3, y: 46.6, title: "No-appointment exit", nodes: "Dialogue: Kein Termin bestätigen → zurueck-zur-termin · kein-termin-bestaetigt", note: "Confirms the caller really doesn't want one. No calendar task is created." },
         { x: 23.4, y: 64.2, title: "Booking tool", nodes: "Function stage (label redacted; create_appointment in the export)", note: "Arguments come from fields: name, phone, reason, call_id, session_id, customer_id.", kind: "rule" },
         { x: 42.2, y: 58.5, title: "Check the result", nodes: "Junction: field(appointment_created) == true", note: "The conversation can't decide this. The tool result does.", kind: "rule" },
-        { x: 65.4, y: 37.7, title: "Success path only", nodes: "Field Setter: leaping_conversation_usecase_successful = true", note: "Set only after the booking actually exists." },
+        { x: 65.4, y: 37.7, title: "Success path only", nodes: "Field Setter: conversation_usecase_successful = true", note: "Set only after the booking actually exists." },
         { x: 47.3, y: 70.3, title: "Failure path", nodes: "Junction False · technischer-fehler → Field Setter (redacted)", note: "No confirmation is spoken when the tool fails.", kind: "exception" },
-        { x: 87.1, y: 44.2, title: "Close", nodes: "Scripted: goodbye · Field Setter: leaping_conversation_completed = true → End", note: "An auditable final state for every call." }
+        { x: 87.1, y: 44.2, title: "Close", nodes: "Scripted: goodbye · Field Setter: conversation_completed = true → End", note: "An auditable final state for every call." }
       ]
     },
     built: [
-      "Built the consultation-to-booking path in Leaping, with no-interest and no-appointment exits so the workflow wouldn't create false calendar tasks.",
+      "Built the consultation-to-booking path in the workflow, with no-interest and no-appointment exits so the workflow wouldn't create false calendar tasks.",
       "Connected a deterministic appointment function stage and mapped caller, phone, customer, call, session, reason and current-time context into structured tool arguments.",
       "Separated “caller agreed” from “appointment created”, and set success/completion fields only after the booking path.",
       "Proved the path end to end as a proof of concept, with calendar creation and notification. Production hardening is kept out of the public repo."
@@ -125,10 +125,10 @@ window.PROJECTS = [
       code: '// tool succeeded\n{ "bookingStatus": "confirmed", "usecaseSuccessful": true,\n  "messagePolicy": "confirm only after tool success" }\n\n// tool failed or wasn\'t called\n{ "bookingStatus": "not_confirmed", "usecaseSuccessful": false }'
     },
     media: [
-      { src: "/assets/img/va-scheduler-bindings.webp", w: 1500, h: 760, alt: "Sanitized appointment tool binding: name, phone, reason, call_id, session_id and customer_id bound to Leaping fields or literals.", caption: "Sanitized from the real export: the booking tool gets structured arguments from Leaping fields, not from the transcript." },
-      { src: "/assets/img/va-scheduler-topology.webp", w: 1600, h: 900, alt: "Stage list rendered from a Leaping export: consultation dialogues, create_appointment function, exits, success and completion field setters.", caption: "Stage list rendered from a real Leaping JSON export (not a UI screenshot)." }
+      { src: "/assets/img/va-scheduler-bindings.webp", w: 1500, h: 760, alt: "Sanitized appointment tool binding: name, phone, reason, call_id, session_id and customer_id bound to workflow fields or literals.", caption: "Sanitized from the real export: the booking tool gets structured arguments from workflow fields, not from the transcript." },
+      { src: "/assets/img/va-scheduler-topology.webp", w: 1600, h: 900, alt: "Stage list rendered from a workflow export: consultation dialogues, create_appointment function, exits, success and completion field setters.", caption: "Stage list rendered from a real workflow export (not a UI screenshot)." }
     ],
-    stack: ["Leaping (outbound)", "Function stage + field bindings", "MCP / tool layer", "Calendar backend"],
+    stack: ["Voice agent workflow platform (outbound)", "Function stage + field bindings", "MCP / tool layer", "Calendar backend"],
     repo: "https://github.com/zayzyyazy/voice-agent-appointment-scheduler",
     demo: null
   },

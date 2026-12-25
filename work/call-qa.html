@@ -4,11 +4,25 @@ title: AI Call QA Cockpit
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>AI Call QA Cockpit</h1>
+<nav class="box" id="top" aria-label="Summary and sections">
+<p class="box-title"><span>In short</span></p>
+<div class="box-body">
+<p>A desktop workspace for reviewing support calls: AI drafts the analysis, a reviewer owns it.</p>
+<p class="box-meta"><b>My part:</b> The app, the call pipeline and the evidence model.<br><b>Built with:</b> Tauri 2, React, TypeScript, Rust, OpenAI API</p>
+<ul>
+<li><a href="#the-problem"><img src="/assets/img/px-folder.svg" alt="">The problem</a></li>
+<li><a href="#how-it-works"><img src="/assets/img/px-mac.svg" alt="">How it works</a></li>
+<li><a href="#what-i-built"><img src="/assets/img/px-hand.svg" alt="">What I built</a></li>
+<li><a href="#what-i-found-interesting"><img src="/assets/img/px-bulb.svg" alt="">What I found interesting</a></li>
+<li><a href="https://github.com/zayzyyazy/ai-call-qa-cockpit"><img src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></li>
+</ul>
+</div>
+</nav>
 <p>A desktop workspace for reviewing support calls, where AI drafts the analysis and a reviewer owns it.</p>
 <p class="date">Desktop app · later evolved into a domain-specific version</p>
-<h2>The problem</h2>
+<h2 id="the-problem">The problem <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Improving a voice or support agent means listening to calls, writing down what went wrong, and noticing when the same problem keeps coming back. Usually that lives in scattered notes, and patterns across calls get lost.</p>
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>A desktop app that imports call recordings, transcribes them, drafts an analysis (caller intent, call result, main issue, likely root cause), and lets a reviewer correct it, pin evidence to moments in the call, and link issues across calls. Experiments track which prompt or workflow change was tried for which issue.</p>
 <h3>Conceptual flow</h3>
 <ol>
@@ -20,12 +34,12 @@ title: AI Call QA Cockpit
 <li><strong>Experiments + meeting-ready summaries</strong> </li>
 </ol>
 <p class="date">A simplified overview of the app's review loop, not a diagram of the code. No screenshots: the app is built to hold real call recordings.</p>
-<h2>What I built</h2>
+<h2 id="what-i-built">What I built <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <ul>
 <li>The app itself: Tauri 2 shell, React/TypeScript interface and Rust side.</li>
 <li>The call ingest and draft pipeline, the call-review prompt and the editable AI analysis.</li>
 <li>The issue, evidence and experiment model that ties findings back to specific calls.</li>
 </ul>
-<h2>What I found interesting</h2>
+<h2 id="what-i-found-interesting">What I found interesting <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>The AI output is treated as a starting point a reviewer corrects, not as the answer. The value is in the evidence trail: which moment in which call shows the problem, and what was changed because of it. It later became the base for a more domain-specific version.</p>
 <p><a href="https://github.com/zayzyyazy/ai-call-qa-cockpit">Code and notes on GitHub</a></p>

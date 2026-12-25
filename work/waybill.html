@@ -4,17 +4,33 @@ title: Waybill
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>Waybill</h1>
+<nav class="box" id="top" aria-label="Summary and sections">
+<p class="box-title"><span>In short</span></p>
+<div class="box-body">
+<p>Compares shop orders, carrier tracking and delivery documents, and says which orders need a person, and why.</p>
+<p class="box-meta"><b>My part:</b> Portfolio system with synthetic data. No AI, only readable rules.<br><b>Built with:</b> n8n, Shopify, Google Drive, JavaScript rules</p>
+<ul>
+<li><a href="#delivered-but-missing-proof"><img src="/assets/img/px-page.svg" alt="">Delivered, but missing proof</a></li>
+<li><a href="#what-i-built"><img src="/assets/img/px-hand.svg" alt="">What I built</a></li>
+<li><a href="#the-problem"><img src="/assets/img/px-folder.svg" alt="">The problem</a></li>
+<li><a href="#how-it-works"><img src="/assets/img/px-mac.svg" alt="">How it works</a></li>
+<li><a href="#what-i-found-interesting"><img src="/assets/img/px-bulb.svg" alt="">What I found interesting</a></li>
+<li><a href="#an-example"><img src="/assets/img/px-page.svg" alt="">An example</a></li>
+<li><a href="https://github.com/zayzyyazy/n8n-waybill-reconciliation"><img src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></li>
+</ul>
+</div>
+</nav>
 <p>Which orders need a person, and why? Waybill compares order information, carrier tracking and delivery documents, and gives each order a status with a reason and recommended action.</p>
-<h2>Delivered, but missing proof</h2>
+<h2 id="delivered-but-missing-proof">Delivered, but missing proof <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Take a fictional order that the carrier marks delivered. Proof of delivery is required, but the document search finds none. Waybill returns <code>EXCEPTION</code>, with <code>POD_DOCUMENT_MISSING</code>, and recommends creating a support task.</p>
 <p>A carrier outage is different. When the shipment can be identified, the failure branch returns <code>WATCH</code> and recommends <code>RETRY_CARRIER</code>. One case needs someone to investigate a missing document; the other needs another lookup. Both are covered by synthetic tests of the exported rules.</p>
 <figure><a href="/assets/img/waybill-n8n.webp"><img src="/assets/img/waybill-n8n.webp" alt="Waybill workflow with document checking and carrier error paths before order roll-up."></a><figcaption>The n8n workflow. Document and carrier-error paths come together before the order status is calculated.</figcaption></figure>
-<h2>What I built</h2>
+<h2 id="what-i-built">What I built <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <ul><li>The n8n workflow: Shopify order lookup, carrier response normalization, Google Drive document check and order roll-up.</li><li>The JavaScript rule set, with issue codes and recommended actions for each status.</li><li>A separate carrier-error branch and smoke tests for the exported logic.</li></ul>
 <p>I used readable rules because the checks depend on defined requirements and observable evidence. The workflow currently has no equivalent recovery path for Shopify or Drive failures.</p>
-<h2>The problem</h2>
+<h2 id="the-problem">The problem <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Checking an order by hand means looking it up in Shopify, in the carrier's tracking and in a folder of delivery documents, then deciding which source to trust when they disagree. It's slow, repetitive, and the judgment calls end up in someone's head.</p>
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>An n8n workflow that pulls fulfilments from Shopify, matches carrier tracking by tracking number, searches Google Drive for proof of delivery or customs documents when the rules require it, and rolls everything up into one status per order: HEALTHY, WATCH or EXCEPTION, with issue codes and a recommended action.</p>
 <ol>
 <li><strong>Order form.</strong> A form trigger takes the order to check. <span class="date">WAYBILL — Order Intelligence</span></li>
@@ -29,9 +45,9 @@ title: Waybill
 <li><strong>Roll up.</strong> The highest shipment severity sets the order state. <span class="date">Roll Up Order State</span></li>
 <li><strong>Response.</strong> The form returns status, issue codes and recommended actions. <span class="date">Build WAYBILL Response → Select Requested Order → Result</span></li>
 </ol>
-<h2>What I found interesting</h2>
+<h2 id="what-i-found-interesting">What I found interesting <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>It deliberately uses no AI. These are questions with right answers, so they're handled by rules you can read. Every status carries the reasons that caused it, and the repository documents where the workflow still falls short, e.g. Shopify and Drive failures don't yet have an equivalent recovery path.</p>
-<h2>An example</h2>
+<h2 id="an-example">An example <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p class="date">Generated output for a synthetic order</p>
 <pre><code>{
   &quot;status&quot;: &quot;EXCEPTION&quot;,

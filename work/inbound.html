@@ -4,22 +4,41 @@ title: Inbound Voice Operations
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>Inbound voice operations</h1>
+<nav class="box" id="top" aria-label="Summary and sections">
+<p class="box-title"><span>In short</span></p>
+<div class="box-body">
+<p>A voice agent for incoming support calls that may only act after verification, and may only claim what a function actually did.</p>
+<p class="box-meta"><b>My part:</b> Previous job. Routing, verification, debugging and QA.<br><b>Built with:</b> a voice agent workflow platform, function calls, MCP and backend components, regression tests</p>
+<ul>
+<li><a href="#what-happens-before-an-action"><img src="/assets/img/px-page.svg" alt="">What happens before an action</a></li>
+<li><a href="#what-counts-as-done"><img src="/assets/img/px-page.svg" alt="">What counts as done</a></li>
+<li><a href="#my-part"><img src="/assets/img/px-hand.svg" alt="">My part</a></li>
+<li><a href="#the-problem"><img src="/assets/img/px-folder.svg" alt="">The problem</a></li>
+<li><a href="#how-it-works"><img src="/assets/img/px-mac.svg" alt="">How it works</a></li>
+<li><a href="#what-i-found-interesting"><img src="/assets/img/px-bulb.svg" alt="">What I found interesting</a></li>
+<li><a href="#an-example"><img src="/assets/img/px-page.svg" alt="">An example</a></li>
+<li><a href="#screenshots"><img src="/assets/img/px-picture.svg" alt="">Screenshots</a></li>
+<li><a href="#more-from-the-build"><img src="/assets/img/px-picture.svg" alt="">More from the build</a></li>
+<li><a href="https://github.com/zayzyyazy/voice-agent-inbound-operations"><img src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></li>
+</ul>
+</div>
+</nav>
 <p class="date">From my previous job.</p>
 <p>A voice agent can sound helpful while quietly doing the wrong thing. A caller asks for a ticket, the agent says it is done, but the ticket function never returned success.</p>
-<h2>What happens before an action</h2>
+<h2 id="what-happens-before-an-action">What happens before an action <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Tuning the prompt one bad call at a time did not address this problem. The agent handles the conversation, but sensitive steps are routed through state, verification, functions and deterministic exits. When verification fails, the protected action is blocked and the caller can be routed to another step.</p>
-<h2>What counts as done</h2>
+<h2 id="what-counts-as-done">What counts as done <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>QA compares what the agent said with what its functions returned. In a fictional example:</p>
 <ul><li>The caller asks for a ticket.</li><li>The agent says a ticket has been created.</li><li>The ticket function does not return a successful result.</li><li>The claim is flagged as unsupported.</li></ul>
 <p>The public reconstruction includes synthetic tests for verified and blocked protected actions and for promises without function evidence. Those tests describe rule behavior, independently of live call outcomes.</p>
-<h2>My part</h2>
+<h2 id="my-part">My part <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <ul><li>Designed and debugged intent routing, and redesigned verification around phone, address/postal and identifier fallback paths.</li><li>Investigated authentication bypass, wrong function order, verification loops, missing and duplicate tickets, transfer misses and false success claims.</li><li>Audited calls and turned recurring failures into QA categories and regression cases.</li><li>Helped move delivery and status logic into backend-driven fields and deterministic date cases, and helped introduce deterministic MCP/backend components for sensitive decisions.</li></ul>
 <p>Putting sensitive decisions behind fixed steps limits conversational flexibility, but makes those steps more predictable and testable. For the staff tools that handle unfinished work after calls, see <a href="/work/call-control-centers.html">Call control centers</a>.</p>
-<h2>The problem</h2>
+<h2 id="the-problem">The problem <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>A voice agent handling inbound operational calls can sound helpful while doing the wrong thing: skipping verification, calling functions in the wrong order, promising a ticket that was never created, or answering a delivery question from guesswork. Tuning the prompt one bad call at a time doesn't fix that.</p>
-<h2>How it works</h2>
-<p>A Leaping workflow where the agent handles the conversation but sensitive steps run through state, functions and deterministic exits: intent routing, customer lookup, verification (phone + birthday, postal/address, or an insurance-number fallback), then function-backed status, update, ticket and transfer actions. Around it, a QA process that checks what the agent said against what the functions actually did.</p>
-<figure><a href="/assets/img/va-inbound-leaping.webp"><img src="/assets/img/va-inbound-leaping.webp" alt="The real inbound Leaping Studio workflow, redacted: helper functions, customer lookup, open-case check, intent classification dialogue, intent field setters and verification method routing, with numbered markers." loading="lazy"></a><figcaption>The real Leaping Studio canvas, cropped and redacted. Prompt text and identifying wording are removed. Each box is one step: a conversation, a function, a branch or a field being set. The numbers match the list below, from looking up the caller to choosing how to verify them.</figcaption></figure>
+<h2 id="how-it-works">How it works <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+<p>A workflow where the agent handles the conversation but sensitive steps run through state, functions and deterministic exits: intent routing, customer lookup, verification (phone + birthday, postal/address, or an insurance-number fallback), then function-backed status, update, ticket and transfer actions. Around it, a QA process that checks what the agent said against what the functions actually did.</p>
+<figure><a href="/assets/img/va-inbound-workflow.webp"><img src="/assets/img/va-inbound-workflow.webp" alt="The real inbound voice agent workflow, redacted: helper functions, customer lookup, open-case check, intent classification dialogue, intent field setters and verification method routing, with numbered markers." loading="lazy"></a><figcaption>The real workflow canvas, cropped and redacted. Prompt text and identifying wording are removed. Each box is one step: a conversation, a function, a branch or a field being set. The numbers match the list below, from looking up the caller to choosing how to verify them.</figcaption></figure>
 <ol>
 <li><strong>Helpers.</strong> Current time, and the caller's number cleaned before any lookup. <span class="date">Function: get_now · Function: clean_phone_number</span></li>
 <li><strong>Customer lookup.</strong> Phone-based lookup can prefill candidate customer context. <span class="date">Function: get_… (name redacted)</span></li>
@@ -30,18 +49,18 @@ title: Inbound Voice Operations
 <li><strong>New-customer route.</strong> New customers go to a callback handoff instead of a protected action. <span class="date">Field Setter: intent = neukunden_bestellung</span></li>
 <li><strong>Verification routing.</strong> Insurance number, postal code, not identifiable, or transfer: protected actions wait for verification. <span class="date">vnr · plz · nicht … · Call T… (partly visible)</span></li>
 </ol>
-<h2>What I found interesting</h2>
+<h2 id="what-i-found-interesting">What I found interesting <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>The fix wasn't a better prompt. It was architectural: the agent converses, but sensitive decisions need state, functions, deterministic exits and backend proof. “I've created a ticket” only counts if a ticket function actually returned success.</p>
-<h2>An example</h2>
+<h2 id="an-example">An example <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p class="date">From the public reconstruction · src/operations.js</p>
 <pre><code>if (protectedBeforeVerified) flags.push(&quot;verification_bypass&quot;);
 if (promisedAction &amp;&amp; !functionSuccess) flags.push(&quot;promised_without_evidence&quot;);
 if (ticketResults.length &gt; 1) flags.push(&quot;duplicate_ticket_risk&quot;);</code></pre>
-<h2>Screenshots</h2>
+<h2 id="screenshots">Screenshots <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <figure><a href="/assets/img/va-inbound-call-library.webp"><img src="/assets/img/va-inbound-call-library.webp" alt="Redacted call library grouping production calls by request type, with findings and issue counts." loading="lazy"></a><figcaption>Production calls grouped by request, with findings and issues. Identifiers removed. This is where patterns showed up: the same kind of request failing the same way across many calls, which one call alone would not reveal.</figcaption></figure>
 <figure><a href="/assets/img/va-inbound-regression.webp"><img src="/assets/img/va-inbound-regression.webp" alt="Regression sheet: 58 tests, 35 P0, release-gate rules per change type, and issue classes such as VER-SKIP, TICKET-MISSING and TRANSFER-MISSING." loading="lazy"></a><figcaption>The regression gate: which tests must rerun for which kind of change, and the issue classes they map to. Before a new version of the agent went out, the tests tied to whatever changed had to pass again.</figcaption></figure>
 <figure><a href="/assets/img/va-inbound-call-debug.webp"><img src="/assets/img/va-inbound-call-debug.webp" alt="Redacted call review: findings with timestamps, main issue, rating and a generated review object." loading="lazy"></a><figcaption>Reviewing a single call: confirmed findings, main issue and a structured review object. Each finding points at a moment in the transcript, so a fix starts from what was actually said and done.</figcaption></figure>
-<h2>More from the build</h2>
+<h2 id="more-from-the-build">More from the build <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <figure><a href="/assets/img/va-inbound-topology.png"><img src="/assets/img/va-inbound-topology.png" alt="The stages of the inbound flow, taken from the platform export." loading="lazy"></a><figcaption>The stages of the inbound flow, taken from the platform export. Each row shows the type of step, the function it runs and where it can go next. Cancellations, delivery questions, tickets and transfers each have their own path.</figcaption></figure>
 <figure><a href="/assets/img/va-inbound-functions.png"><img src="/assets/img/va-inbound-functions.png" alt="The functions the agent could use." loading="lazy"></a><figcaption>The functions the agent could use. Some only check or clean data, such as a phone or insurance number. The others read or change something in another system, and those are the ones that need a verified caller and a real success result.</figcaption></figure>
 <figure><a href="/assets/img/va-inbound-issues.png"><img src="/assets/img/va-inbound-issues.png" alt="Recurring problems grouped into issues, for example long silences or repeated verification questions, each with a severity and a proposed fix." loading="lazy"></a><figcaption>Recurring problems grouped into issues, for example long silences or repeated verification questions, each with a severity and a proposed fix.</figcaption></figure>

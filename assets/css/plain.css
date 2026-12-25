@@ -30,3 +30,19 @@ main > h1:first-child::after { content:""; display:block; width:3rem; border-bot
 blockquote { margin:1.5rem 0; padding-left:1rem; border-left:2px solid #111; color:#111; }
 .more { margin-top:7rem; font-size:.5rem; }
 .more a { color:#ccc; text-decoration:none; }
+/* summary box on project pages, classic computer window */
+.box { border:1.5px solid #111; box-shadow:4px 4px 0 #111; margin:1.5rem 0 2.5rem; }
+.box p { margin:.6rem 0; }
+.box .box-title { margin:0; padding:.25rem .7rem; border-bottom:1.5px solid #111; font:600 .85rem ui-monospace, Menlo, monospace; color:#111; background:repeating-linear-gradient(#111 0 1px, #fff 1px 4px); }
+.box-title span { background:#fff; padding:0 .5rem; }
+.box-title { text-align:center; }
+.box-body { padding:.4rem .9rem .7rem; }
+.box-meta { font-size:.9rem; }
+.box ul { list-style:none; padding:0; margin:.8rem 0 0; display:flex; flex-wrap:wrap; gap:.5rem; }
+.box li { margin:0; }
+.box li a { display:flex; align-items:center; gap:.4rem; border:1px solid #111; padding:.2rem .55rem; text-decoration:none; font:.8rem ui-monospace, Menlo, monospace; }
+.box li a:hover, .box li a:focus-visible { background:#111; color:#fff; }
+.box li a:hover img, .box li a:focus-visible img { filter:invert(1); }
+.box li img { width:16px; height:16px; image-rendering:pixelated; }
+.top { float:right; font-size:.7rem; color:#999; text-decoration:none; }
+h2, h3 { scroll-margin-top:1rem; }

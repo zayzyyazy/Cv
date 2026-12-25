@@ -4,18 +4,34 @@ title: PaperGuard
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>PaperGuard</h1>
+<nav class="box" id="top" aria-label="Summary and sections">
+<p class="box-title"><span>In short</span></p>
+<div class="box-body">
+<p>Checks a Word document against a specification and shows what it expected, what it found and what it is unsure about.</p>
+<p class="box-meta"><b>My part:</b> Portfolio system. No LLM, the same check every time.<br><b>Built with:</b> n8n, JavaScript, DOCX / OOXML</p>
+<ul>
+<li><a href="#when-the-document-is-missing-a-section"><img src="/assets/img/px-page.svg" alt="">When the document is missing a section</a></li>
+<li><a href="#what-i-built"><img src="/assets/img/px-hand.svg" alt="">What I built</a></li>
+<li><a href="#the-problem"><img src="/assets/img/px-folder.svg" alt="">The problem</a></li>
+<li><a href="#how-it-works"><img src="/assets/img/px-mac.svg" alt="">How it works</a></li>
+<li><a href="#what-i-found-interesting"><img src="/assets/img/px-bulb.svg" alt="">What I found interesting</a></li>
+<li><a href="#an-example"><img src="/assets/img/px-page.svg" alt="">An example</a></li>
+<li><a href="https://github.com/zayzyyazy/n8n-paperguard-document-validator"><img src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></li>
+</ul>
+</div>
+</nav>
 <p>A Word document checker that reports what it expected, what it found and where a person needs to decide.</p>
-<h2>When the document is missing a section</h2>
+<h2 id="when-the-document-is-missing-a-section">When the document is missing a section <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Imagine a document with no abstract. The required section is missing, so there is no abstract length to measure. The validation step marks the length check as unchecked; in the current report, that rule is still recorded as <code>FAIL</code>. The report should distinguish a missing section from a measurement that failed its bounds.</p>
 <p>A figure whose ownership is unclear is a different kind of problem: PaperGuard can flag it for review instead of inferring who made it.</p>
 <figure><a href="/assets/img/paperguard-report.webp"><img src="/assets/img/paperguard-report.webp" alt="Test document result with expected and detected formatting values."></a><figcaption>Result for a test document, showing expected and detected values.</figcaption></figure>
-<h2>What I built</h2>
+<h2 id="what-i-built">What I built <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>An n8n workflow that reads the XML inside a DOCX file, resolves document formatting and checks explicit rules for section labels, abstracts, fonts, margins, citations and headings.</p>
 <figure><a href="/assets/img/paperguard-n8n.webp"><img src="/assets/img/paperguard-n8n.webp" alt="PaperGuard workflow from document extraction through validators and report."></a><figcaption>The actual n8n workflow, from document extraction through the rule checks to reporting.</figcaption></figure>
 <p>I built the extraction, validators, report aggregation and synthetic tests. The checks use deterministic code, and ambiguous cases can be handed to a reviewer. The validator checks against a specification; it cannot judge the research itself.</p>
-<h2>The problem</h2>
+<h2 id="the-problem">The problem <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Checking a document against a formatting specification means dozens of small comparisons: fonts, margins, spacing, section order, abstract length, citations. They're tedious, easy to miss, and every reviewer does them a little differently.</p>
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>An n8n workflow that takes an uploaded .docx, reads its underlying OOXML structure, checks it against an explicit pack of 18 policies, and returns PASS, FAIL or REVIEW_REQUIRED for each one, with the expected value next to what was actually found.</p>
 <ol>
 <li><strong>Upload.</strong> A .docx uploaded through an n8n form. <span class="date">On form submission</span></li>
@@ -27,9 +43,9 @@ title: PaperGuard
 <li><strong>Report.</strong> PASS / FAIL / REVIEW_REQUIRED per policy, expected vs. detected. <span class="date">Build PAPERGUARD Report</span></li>
 <li><strong>Result.</strong> A readable result for the person who uploaded it. <span class="date">Build Form Result → Form</span></li>
 </ol>
-<h2>What I found interesting</h2>
+<h2 id="what-i-found-interesting">What I found interesting <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>No LLM, on purpose. Margins and fonts have right answers and code checks them the same way every time. A model would only add cost and variability. Where the answer is genuinely unclear, the report says so and hands it to a person instead of guessing.</p>
-<h2>An example</h2>
+<h2 id="an-example">An example <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p class="date">One test document</p>
 <pre><code>RESULT: 7/18 requirements passed
 

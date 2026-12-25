@@ -4,19 +4,36 @@ title: NorthStar
 ---
 <p><a href="/">← Zara Selim</a></p>
 <h1>NorthStar</h1>
+<nav class="box" id="top" aria-label="Summary and sections">
+<p class="box-title"><span>In short</span></p>
+<div class="box-body">
+<p>Return decisions: hard rules first, AI recommends within limits, a person makes the final call.</p>
+<p class="box-meta"><b>My part:</b> Portfolio system with synthetic data.<br><b>Built with:</b> n8n, JavaScript rules, Ollama, human review forms</p>
+<ul>
+<li><a href="#a-damaged-return"><img src="/assets/img/px-page.svg" alt="">A damaged return</a></li>
+<li><a href="#when-should-a-rule-change"><img src="/assets/img/px-page.svg" alt="">When should a rule change?</a></li>
+<li><a href="#what-i-built"><img src="/assets/img/px-hand.svg" alt="">What I built</a></li>
+<li><a href="#the-problem"><img src="/assets/img/px-folder.svg" alt="">The problem</a></li>
+<li><a href="#how-it-works"><img src="/assets/img/px-mac.svg" alt="">How it works</a></li>
+<li><a href="#what-i-found-interesting"><img src="/assets/img/px-bulb.svg" alt="">What I found interesting</a></li>
+<li><a href="#an-example"><img src="/assets/img/px-page.svg" alt="">An example</a></li>
+<li><a href="https://github.com/zayzyyazy/n8n-northstar-human-review"><img src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></li>
+</ul>
+</div>
+</nav>
 <p>Return decisions where hard rules come first, AI recommends within limits, and a person makes the final call.</p>
-<h2>A damaged return</h2>
+<h2 id="a-damaged-return">A damaged return <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>In a synthetic scenario, an item has major damage. The hard rule sends it to <code>MANUAL_REVIEW</code>. A malformed model response also falls back to manual review. The workflow records recommendations and decisions; it does not issue refunds or change inventory.</p>
 <figure><a href="/assets/img/northstar-n8n.webp"><img src="/assets/img/northstar-n8n.webp" alt="NorthStar decision, review and correction-analysis paths."></a><figcaption>The actual n8n canvas, with decision and policy-review paths.</figcaption></figure>
-<h2>When should a rule change?</h2>
+<h2 id="when-should-a-rule-change">When should a rule change? <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Suppose a reviewer corrects the recommendation for return A twice and for return B once. That is two distinct returns, so the pattern does not generate a candidate. Adding a matching correction for return C reaches the three-distinct-return threshold. The proposed rule stays <code>PENDING</code> until manager approval.</p>
 <figure><a href="/assets/img/northstar-review-loop.webp"><img src="/assets/img/northstar-review-loop.webp" alt="Candidate readiness, pending candidate and separate approval branch on the NorthStar canvas."></a><figcaption>The correction and approval paths. Candidate generation is separate from activating a learned policy.</figcaption></figure>
-<h2>What I built</h2>
+<h2 id="what-i-built">What I built <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <ul><li>The decision workflow, catalogue lookup, recovery-versus-scrap calculation and policy matching.</li><li>The constrained model step and final decision guardrails, including fallback for malformed output.</li><li>The employee review loop, override history, deterministic correction-pattern analysis and manager approval branch.</li></ul>
 <p>The review threshold and approval step deliberately slow down changes to the rules. Corrections are analysed by deterministic JavaScript. The manager approval screen is still a prototype and does not show the supporting corrections yet.</p>
-<h2>The problem</h2>
+<h2 id="the-problem">The problem <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Deciding what to do with a returned item mixes fixed restrictions with judgment. An unconstrained AI recommendation can ignore rules that must never be broken; a fully manual process repeats the same lookups and calculations for every return.</p>
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>An n8n workflow where hard rules run first, a local model recommends an action within those limits, guardrails resolve the result, and an employee accepts or overrides it. Repeated corrections can become new policies, but only after a manager approves them.</p>
 <ol>
 <li><strong>Return form.</strong> Inspection details for one returned item. <span class="date">On form submission</span></li>
@@ -33,9 +50,9 @@ title: NorthStar
 <li><strong>Manager approval.</strong> Nothing becomes policy without an explicit APPROVE. <span class="date">Manager Rule Approval → Load Pending Candidate → Rule Approved?</span></li>
 <li><strong>Activate.</strong> The approved rule joins the policy table. <span class="date">Prepare Approved Policy → Activate Learned Policy → Update row(s)</span></li>
 </ol>
-<h2>What I found interesting</h2>
+<h2 id="what-i-found-interesting">What I found interesting <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>The model never acts on its own output. Learning from corrections is plain deterministic JavaScript, not model training, and a proposed policy stays PENDING until a manager approves it.</p>
-<h2>An example</h2>
+<h2 id="an-example">An example <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p class="date">AI said SCRAP for a high-value, damaged item</p>
 <pre><code>{
   &quot;action&quot;: &quot;MANUAL_REVIEW&quot;,
