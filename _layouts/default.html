@@ -5,7 +5,16 @@
 {% if page.hidden %}<meta name="robots" content="noindex">{% endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-<meta name="description" content="Zara Selim: AI and process automation, Human-Centered Computer Science &amp; Psychology, and the questions in between.">
+{% capture share_title %}{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}{% endcapture %}
+{% if page.description %}{% assign share_text = page.description %}{% elsif page.collection == "posts" %}{% assign share_text = page.excerpt | strip_html | normalize_whitespace | truncate: 160 %}{% else %}{% assign share_text = "Zara Selim: AI and process automation, Human-Centered Computer Science & Psychology, and the questions in between." %}{% endif %}
+<meta name="description" content="{{ share_text | escape }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+<meta property="og:type" content="{% if page.collection == "posts" %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+<meta property="og:title" content="{{ share_title | escape }}">
+<meta property="og:description" content="{{ share_text | escape }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/plain.css">
 </head>
