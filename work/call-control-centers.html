@@ -3,9 +3,8 @@ layout: default
 title: Call control centers
 ---
 <p><a href="/">← Zara Selim</a></p>
-<h1>Call control centers</h1>
 <nav class="box" id="top" aria-label="Summary and sections">
-<p class="box-title"><span>In short</span></p>
+<h1 class="box-title"><span>Call control centers</span></h1>
 <div class="box-body">
 <p>Two dashboards around a voice agent: one decides who gets called, the other lists what a person still has to do after a call.</p>
 <p class="box-meta"><b>My part:</b> Previous job. Calling rules, a work queue and evidence for every result.<br><b>Built with:</b> Node.js, React, SQLite, a voice-agent platform API</p>
@@ -20,7 +19,6 @@ title: Call control centers
 </ul>
 </div>
 </nav>
-<p>From my previous job. Two systems around a voice agent: one controls who gets called, the other finds what still needs to be done after a call.</p>
 <h2 id="before-the-call">Before the call <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Staff select who to call, review the list and explicitly start it. A background worker places one call at a time. Eligibility is checked again before dialing, taking into account do-not-call requests, previous attempts, appointments, shared numbers and callback timing.</p>
 <figure><a href="/assets/img/call-approved-demo.png"><img src="/assets/img/call-approved-demo.png" alt="An approved synthetic call list with zero calls made and two waiting."></a><figcaption>Isolated demo of the scheduling interface with synthetic data. Approval and starting dispatch are separate steps.</figcaption></figure>

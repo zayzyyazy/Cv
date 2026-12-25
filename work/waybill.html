@@ -3,9 +3,8 @@ layout: default
 title: Waybill
 ---
 <p><a href="/">← Zara Selim</a></p>
-<h1>Waybill</h1>
 <nav class="box" id="top" aria-label="Summary and sections">
-<p class="box-title"><span>In short</span></p>
+<h1 class="box-title"><span>Waybill</span></h1>
 <div class="box-body">
 <p>Compares shop orders, carrier tracking and delivery documents, and says which orders need a person, and why.</p>
 <p class="box-meta"><b>My part:</b> Portfolio system with synthetic data. No AI, only readable rules.<br><b>Built with:</b> n8n, Shopify, Google Drive, JavaScript rules</p>
@@ -20,7 +19,6 @@ title: Waybill
 </ul>
 </div>
 </nav>
-<p>Which orders need a person, and why? Waybill compares order information, carrier tracking and delivery documents, and gives each order a status with a reason and recommended action.</p>
 <h2 id="delivered-but-missing-proof">Delivered, but missing proof <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>Take a fictional order that the carrier marks delivered. Proof of delivery is required, but the document search finds none. Waybill returns <code>EXCEPTION</code>, with <code>POD_DOCUMENT_MISSING</code>, and recommends creating a support task.</p>
 <p>A carrier outage is different. When the shipment can be identified, the failure branch returns <code>WATCH</code> and recommends <code>RETRY_CARRIER</code>. One case needs someone to investigate a missing document; the other needs another lookup. Both are covered by synthetic tests of the exported rules.</p>

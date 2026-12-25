@@ -3,9 +3,8 @@ layout: default
 title: NorthStar
 ---
 <p><a href="/">← Zara Selim</a></p>
-<h1>NorthStar</h1>
 <nav class="box" id="top" aria-label="Summary and sections">
-<p class="box-title"><span>In short</span></p>
+<h1 class="box-title"><span>NorthStar</span></h1>
 <div class="box-body">
 <p>Return decisions: hard rules first, AI recommends within limits, a person makes the final call.</p>
 <p class="box-meta"><b>My part:</b> Portfolio system with synthetic data.<br><b>Built with:</b> n8n, JavaScript rules, Ollama, human review forms</p>
@@ -21,7 +20,6 @@ title: NorthStar
 </ul>
 </div>
 </nav>
-<p>Return decisions where hard rules come first, AI recommends within limits, and a person makes the final call.</p>
 <h2 id="a-damaged-return">A damaged return <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>In a synthetic scenario, an item has major damage. The hard rule sends it to <code>MANUAL_REVIEW</code>. A malformed model response also falls back to manual review. The workflow records recommendations and decisions; it does not issue refunds or change inventory.</p>
 <figure><a href="/assets/img/northstar-n8n.webp"><img src="/assets/img/northstar-n8n.webp" alt="NorthStar decision, review and correction-analysis paths."></a><figcaption>The actual n8n canvas, with decision and policy-review paths.</figcaption></figure>
