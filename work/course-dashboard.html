@@ -10,6 +10,7 @@ title: Course Dashboard
 <p class="box-meta"><b>My part:</b> My own project.<br><b>Built with:</b> Electron, React, Vite, Tailwind, Apple Vision, OpenAI API</p>
 <ul>
 <li><a href="#why-i-built-it"><img src="/assets/img/px-bulb.svg" alt="">Why I built it</a></li>
+<li><a href="#new-in-the-last-six-months"><img src="/assets/img/px-bulb.svg" alt="">New in the last six months</a></li>
 <li><a href="#when-a-study-guide-has-to-be-rebuilt"><img src="/assets/img/px-hand.svg" alt="">When a study guide has to be rebuilt</a></li>
 <li><a href="#getting-a-semester-in"><img src="/assets/img/px-page.svg" alt="">Getting a semester in</a></li>
 <li><a href="#from-lecture-to-topics"><img src="/assets/img/px-page.svg" alt="">From lecture to topics</a></li>
@@ -24,6 +25,18 @@ title: Course Dashboard
 <p>I started it because everything was scattered and I couldn't keep logs of so many things. The project has grown a lot over the past year, and I have been using it for that year. A demo phase with others is starting soon.</p>
 <p>I wanted to turn a semester of lecture PDFs into something I could study from without losing the work I'd already put in.</p>
 <figure><a href="/assets/img/study-overview.jpg"><img src="/assets/img/study-overview.jpg" alt="The study overview: pinned lectures, the suggested next step and every course." width="1280" height="840"></a><figcaption>The study overview: pinned lectures, the suggested next step and every course.</figcaption></figure>
+<h2 id="new-in-the-last-six-months">New in the last six months <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+<p>Most of the work went into one question: can I trust that nothing from a lecture got lost?</p>
+<ul>
+<li><strong>Slide coverage check.</strong> The program checks that every slide is either placed in a topic or explicitly marked as not content.</li>
+<li><strong>On-device OCR.</strong> Scanned pages are read with Apple Vision on the Mac.</li>
+<li><strong>Rebuilds are safe.</strong> Before a study guide is regenerated, the old material is saved.</li>
+<li><strong>Numbers come from code.</strong> Credit totals are computed by the program, not written by a model.</li>
+</ul>
+<p>On top of that, each lecture now says what to study and how it hangs together.</p>
+<figure><a href="/assets/img/study-mustknow.jpg"><img src="/assets/img/study-mustknow.jpg" alt="Must know for the exam." loading="lazy" width="1600" height="1075"></a><figcaption>Must know for the exam. A short list per lecture, ticked off as I go, above the summary. The box above it says what the lecture builds on and what it prepares.</figcaption></figure>
+<figure><a href="/assets/img/study-lecture-topics.jpg"><img src="/assets/img/study-lecture-topics.jpg" alt="Focus labels." loading="lazy" width="1600" height="1075"></a><figcaption>Focus labels. Each topic is marked by how much attention it needs, with a path through the lecture at the top.</figcaption></figure>
+<figure><a href="/assets/img/study-wrapup.jpg"><img src="/assets/img/study-wrapup.jpg" alt="Wrap-up." loading="lazy" width="1600" height="1075"></a><figcaption>Wrap-up. One example carried through the whole lecture, for after I have studied it.</figcaption></figure>
 <h2 id="when-a-study-guide-has-to-be-rebuilt">When a study guide has to be rebuilt <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
 <p>AI processing is optional, with a cost estimate before generation. A failed first run remains visible and can be retried. When a refresh fails, the previous study material stays available alongside the error. The original PDF and my notes remain linked to the lecture.</p>
 <figure><a href="/assets/img/study-refresh-demo.png"><img src="/assets/img/study-refresh-demo.png" alt="A synthetic lecture with its previous study material still marked ready and a refresh failure warning." width="1180" height="1000"></a><figcaption>Isolated demo with an invented lecture and a forced refresh failure. The previous guide is still available.</figcaption></figure>
@@ -45,5 +58,5 @@ title: Course Dashboard
 <figure><a href="/assets/img/study-highlight.jpg"><img src="/assets/img/study-highlight.jpg" alt="Highlight a sentence and save it as a note, pin it, or ask AI about it." width="704" height="190"></a><figcaption>Highlight a sentence and save it as a note, pin it, or ask AI about it.</figcaption></figure>
 <figure><a href="/assets/img/study-pin.jpg"><img src="/assets/img/study-pin.jpg" alt="A pinned sentence stays floating on screen while I keep reading." width="700" height="230"></a><figcaption>A pinned sentence stays floating on screen while I keep reading.</figcaption></figure>
 <h2 id="planning-and-implementation">Planning and implementation <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
-<p>The home screen uses exam dates and study progress to suggest what to do next. I can chat about my study plan based on my real progress, and a read-only connector lets Claude see where I am and suggest what to do today. Built with Electron, React, Vite, Tailwind, Apple Vision for local OCR and the OpenAI API.</p>
+<p>The home screen uses exam dates and study progress to suggest what to do next. I can chat about my study plan based on my real progress. Built with Electron, React, Vite, Tailwind, Apple Vision for local OCR and the OpenAI API.</p>
 <p><a href="https://github.com/zayzyyazy/course-dashboard">Code on GitHub</a></p>
