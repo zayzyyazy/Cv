@@ -48,3 +48,4 @@ blockquote { margin:1.5rem 0; padding-left:1rem; border-left:2px solid #111; col
 h2, h3 { scroll-margin-top:1rem; }
 .box h1.box-title { margin:0; padding:.4rem .7rem; font:700 1.05rem ui-monospace, Menlo, monospace; line-height:1.4; }
 main > .box:first-of-type { margin-top:1.25rem; }
+h3 { font-family:"Iowan Old Style", Palatino, Georgia, serif; font-size:1rem; color:#111; margin-top:1.75rem; }
