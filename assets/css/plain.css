@@ -70,3 +70,14 @@ figcaption { margin-top:.65rem; }
 .projects li { margin-bottom:1rem; }
 .tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.3rem; }
 .tags span { border:1px solid #111; box-shadow:1.5px 1.5px 0 #111; padding:0 .4rem; font:.7rem/1.6 ui-monospace, Menlo, monospace; color:#111; }
+/* project page bodies, quietly in the same language as the box (.box ~ limits it to project pages) */
+.box ~ h2 { border:1.5px solid #111; padding:.25rem .7rem; margin:2.75rem 0 1.1rem; font:700 .95rem/1.5 ui-monospace, Menlo, monospace; box-shadow:3px 3px 0 #111; }
+.box ~ h2 .top { line-height:1.6; color:#111; }
+.box ~ h3 { font:700 .9rem ui-monospace, Menlo, monospace; border-bottom:1px solid #111; padding-bottom:.25rem; margin-top:2rem; }
+.box ~ ul { list-style:square; }
+.box ~ ul li::marker { color:#111; }
+.box ~ ol { list-style:none; padding:0; counter-reset:step; border:1px solid #111; }
+.box ~ ol li { counter-increment:step; position:relative; margin:0; padding:.55rem .75rem .55rem 3rem; }
+.box ~ ol li + li { border-top:1px solid #ddd; }
+.box ~ ol li::before { content:counter(step); position:absolute; left:.7rem; top:.65rem; min-width:1.4rem; text-align:center; border:1px solid #111; font:.75rem/1.4rem ui-monospace, Menlo, monospace; color:#111; }
+.box ~ ol .date { display:block; font:.75rem/1.5 ui-monospace, Menlo, monospace; }
