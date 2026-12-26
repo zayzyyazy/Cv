@@ -67,9 +67,9 @@ figure a img { display:block; }
 .viewer p { margin:0; padding:.6rem .9rem; border-top:1.5px solid #111; font-size:.85rem; max-height:22vh; overflow:auto; }
 .viewer p:empty { display:none; }
 figcaption { margin-top:.65rem; }
-.projects li { margin-bottom:1rem; }
-.tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.3rem; }
-.tags span { border:1px solid #111; box-shadow:1.5px 1.5px 0 #111; padding:0 .4rem; font:.7rem/1.6 ui-monospace, Menlo, monospace; color:#111; }
+.projects li { margin-bottom:.85rem; }
+.tags { display:block; font-size:.78rem; line-height:1.5; color:#888; }
+.tags span + span::before { content:" · "; }
 /* project page bodies, quietly in the same language as the box (.box ~ limits it to project pages) */
 .box ~ h2 { border:1.5px solid #111; padding:.25rem .7rem; margin:2.75rem 0 1.1rem; font:700 .95rem/1.5 ui-monospace, Menlo, monospace; box-shadow:3px 3px 0 #111; }
 .box ~ h2 .top { line-height:1.6; color:#111; }
