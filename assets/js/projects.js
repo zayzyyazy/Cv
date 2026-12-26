@@ -35,7 +35,7 @@ window.PROJECTS = [
       full: "/assets/img/va-inbound-workflow.webp", fw: 1600, fh: 1370,
       alt: "The real inbound voice agent workflow, redacted: helper functions, customer lookup, open-case check, intent classification dialogue, intent field setters and verification method routing, with numbered markers.",
       caption: "The real workflow canvas, cropped and redacted. Prompt text and identifying wording are removed.",
-      platform: "Workflow",
+      platform: "voice agent",
       stages: [
         { x: 1.4, y: 15.0, title: "Helpers", nodes: "Function: get_now · Function: clean_phone_number", note: "Current time, and the caller's number cleaned before any lookup." },
         { x: 29.4, y: 8.2, title: "Customer lookup", nodes: "Function: get_… (name redacted)", note: "Phone-based lookup can prefill candidate customer context." },
@@ -98,7 +98,7 @@ window.PROJECTS = [
       full: "/assets/img/va-scheduler-workflow.webp", fw: 1444, fh: 1142,
       alt: "The real outbound scheduling workflow, heavily redacted: start, get_now, consultation and appointment-choice dialogues, appointment function, result junction, success field setters and completion, with numbered markers.",
       caption: "The real workflow canvas, cropped and heavily redacted. Prompt bodies and identifying wording are removed.",
-      platform: "Workflow",
+      platform: "voice agent",
       stages: [
         { x: 13.9, y: 32.0, title: "Start", nodes: "Agent Setup → Start", note: "An outbound call with structured caller, customer and call fields." },
         { x: 11.4, y: 38.5, title: "Time context", nodes: "Function: get_now", note: "Current time, so the agent can understand date language." },
