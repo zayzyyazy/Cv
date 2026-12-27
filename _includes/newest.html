@@ -1,0 +1,1 @@
+{% assign u = site.data.updates | where: "project", include.project | sort: "date" | last %}{% assign p = site.data.projects | where: "slug", include.project | first %}{% if u %}{% assign day = u.date | date: "%Y-%m-%d" %}{% assign label = u.date | date: "%-d %b %Y" %}{% else %}{% assign day = p.latest | default: "0000-00-00" %}{% assign label = p.latest_label %}{% endif %}

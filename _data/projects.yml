@@ -1,5 +1,7 @@
 # Name and one line per project. The list on the home page sorts itself by the newest dated entry in updates.yml.
 - slug: explainer
+  latest: "2026-05-29"
+  latest_label: "May 2026"
   name: "Project Explainer OS"
   line: "It reads the code before any AI gets to guess."
 - slug: course-dashboard
@@ -15,9 +17,13 @@
   name: "Call control centers"
   line: "Two dashboards for the calls before and after."
 - slug: call-qa
+  latest: "2026-06-09"
+  latest_label: "June 2026"
   name: "AI Call QA Cockpit"
   line: "Where the inbound dashboard started."
 - slug: incident-room
+  latest: "2026-06-19"
+  latest_label: "June 2026"
   name: "Incident Room"
   line: "A hackathon build about confident agents."
 - slug: paperguard

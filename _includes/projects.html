@@ -1,10 +1,7 @@
+{% assign keys = "" %}{% for q in site.data.projects %}{% include newest.html project=q.slug %}{% assign n = 100 | minus: forloop.index %}{% capture keys %}{{ keys }}{{ day }}|{{ n }}|{{ q.slug }},{% endcapture %}{% endfor %}
+{% assign ordered = keys | split: "," | sort | reverse %}
 <ul class="projects">
-{% assign dated = site.data.updates | sort: "date" | reverse %}
-{% assign done = "|" %}
-{% for u in dated %}{% if u.project %}{% capture key %}|{{ u.project }}|{% endcapture %}{% unless done contains key %}{% assign done = done | append: u.project | append: "|" %}{% assign p = site.data.projects | where: "slug", u.project | first %}
-  <li><a href="/work/{{ p.slug }}.html">{{ p.name }}</a>: {{ p.line }} <span class="date">Last updated: {{ u.date | date: "%-d %b %Y" }}</span></li>
-{% endunless %}{% endif %}{% endfor %}
-{% for p in site.data.projects %}{% capture key %}|{{ p.slug }}|{% endcapture %}{% unless done contains key %}
-  <li><a href="/work/{{ p.slug }}.html">{{ p.name }}</a>: {{ p.line }}</li>
-{% endunless %}{% endfor %}
+{% for k in ordered %}{% assign slug = k | split: "|" | last %}{% include newest.html project=slug %}
+  <li><a href="/work/{{ p.slug }}.html">{{ p.name }}</a>: {{ p.line }}{% if label %} <span class="date">Last updated: {{ label }}</span>{% endif %}</li>
+{% endfor %}
 </ul>

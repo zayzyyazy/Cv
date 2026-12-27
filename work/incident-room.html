@@ -22,11 +22,11 @@ title: "Incident Room"
 </div>
 {% include updates.html project="incident-room" %}
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="the-problem">The problem</h3></div>
+<div class="head"><span class="date"><u>June 2026</u></span><h3 id="the-problem">The problem</h3></div>
 <p>AI support and voice agents can confidently tell a customer “your order is placed” while the tool call behind it did nothing. The conversation looks successful; the backend shows a no-op. Nobody notices until the customer does.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="how-it-works">How it works</h3></div>
+<div class="head"><span class="date"><u>June 2026</u></span><h3 id="how-it-works">How it works</h3></div>
 <p>An investigation desk that captures a failed interaction as structured evidence in three layers (the conversation, the tool calls and side effects, and the customer context), then runs investigation agents that look at those layers separately before a judge compares them and writes a report.</p>
 <h4>Conceptual flow</h4>
 <ol>
@@ -40,7 +40,7 @@ title: "Incident Room"
 <p class="date">A simplified view of the investigation. The real system runs several agents in Band rooms with fallbacks.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="what-i-built">What I built</h3></div>
+<div class="head"><span class="date"><u>June 2026</u></span><h3 id="what-i-built">What I built</h3></div>
 <ul>
 <li>Built with a teammate for the Band of Agents Hackathon. I started the project and worked mainly on the investigation side.</li>
 <li>The three-layer evidence model and the contradiction analysis between what was said and what the tools did.</li>
@@ -48,11 +48,11 @@ title: "Incident Room"
 </ul>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
+<div class="head"><span class="date"><u>June 2026</u></span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
 <p>Evidence is split before anyone interprets it: agents reading the transcript don't see the tool trace, and vice versa. That keeps the conversation from talking the investigation into believing it worked.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="an-example">An example</h3></div>
+<div class="head"><span class="date"><u>June 2026</u></span><h3 id="an-example">An example</h3></div>
 <p class="date">Customer heard success; tool trace says otherwise</p>
 <pre><code>Assistant: &quot;Great news, I've placed your order.&quot;
 
@@ -63,11 +63,11 @@ title: "Incident Room"
 }</code></pre>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="screenshots">Screenshots</h3></div>
+<div class="head"><span class="date"><u>June 2026</u></span><h3 id="screenshots">Screenshots</h3></div>
 <figure><a href="/assets/img/incident-timeline.webp"><img src="/assets/img/incident-timeline.webp" alt="Incident Room timeline for a demo call: the agent confirms a rescheduled appointment, but the reschedule tool returned a 503 and no appointment or CRM record was created." loading="lazy" width="1400" height="569"></a><figcaption>From the app, with a fictional demo call: the agent says “you're rescheduled”, the tool returned a 503, and nothing was created.</figcaption></figure>
 <p><a href="https://github.com/zayzyyazy/Incident-Room">Code and notes on GitHub</a> · <a href="https://incident-room.vercel.app">Demo</a></p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="why-i-built-it">Why I built it</h3></div>
+<div class="head"><span class="date"><u>June 2026</u></span><h3 id="why-i-built-it">Why I built it</h3></div>
 <p>I built it for a hackathon, but it shows a lot of how I think.</p>
 </div>

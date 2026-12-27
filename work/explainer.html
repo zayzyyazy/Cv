@@ -22,11 +22,11 @@ title: "Project Explainer OS"
 </div>
 {% include updates.html project="explainer" %}
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="the-problem">The problem</h3></div>
+<div class="head"><span class="date"><u>April 2026</u></span><h3 id="the-problem">The problem</h3></div>
 <p>Someone hands you a codebase: a contractor handoff, a bought product, your own project from six months ago. The README is vague, nobody knows which env vars matter, and a generic AI chat gives you a fluffy summary instead of answers you can check.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="how-it-works">How it works</h3></div>
+<div class="head"><span class="date"><u>April–May 2026</u></span><h3 id="how-it-works">How it works</h3></div>
 <p>A web app where you upload a project folder or ZIP (or pick one of three deliberately messy sample repos). It scans the README, configs and priority source files, pulls hard facts out with deterministic extractors, classifies what kind of project it is, and only then asks a model for a structured report: what it is, the stack, how it's built, how to run it, and the risks. Each section can be expanded with code-grounded follow-ups.</p>
 <h4>System overview</h4>
 <ol>
@@ -40,7 +40,7 @@ title: "Project Explainer OS"
 <p class="date">Simplified, but each step corresponds to a real module in the repository's lib/ folder.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="what-i-built">What I built</h3></div>
+<div class="head"><span class="date"><u>April–May 2026</u></span><h3 id="what-i-built">What I built</h3></div>
 <ul>
 <li>The whole app: the upload flow, the README-first scanner with its file and size caps, and the deterministic extractors.</li>
 <li>The archetype classifier, the report prompt and schema (including a “README vs reality” field), and the report normalization.</li>
@@ -49,11 +49,11 @@ title: "Project Explainer OS"
 </ul>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
+<div class="head"><span class="date"><u>April–May 2026</u></span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
 <p>The model doesn't get to guess first. Routes, env vars, scripts and dependencies are extracted from the code before the LLM writes anything, and the report has to say where the README oversells what the code actually ships.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="an-example">An example</h3></div>
+<div class="head"><span class="date"><u>April–May 2026</u></span><h3 id="an-example">An example</h3></div>
 <p class="date">Report excerpt for the bundled “Webhook Worker” sample</p>
 <pre><code>WATCH OUT · Risks &amp; gaps
 • No tests for webhook signature verification
@@ -64,12 +64,12 @@ ASK WHOEVER BUILT THIS
 • What happens when Redis is down?</code></pre>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="screenshots">Screenshots</h3></div>
+<div class="head"><span class="date"><u>April–May 2026</u></span><h3 id="screenshots">Screenshots</h3></div>
 <figure><a href="/assets/img/explainer-report-full.webp"><img src="/assets/img/explainer-report.webp" alt="Project Explainer report for the Webhook Worker sample: what it is, tech stack, structure and data flow, run and deploy, risks and gaps." loading="lazy" width="1440" height="1130"></a><figcaption>The report for one of the bundled sample repos. Click to see the full page.</figcaption></figure>
 <figure><a href="/assets/img/explainer-workspace.webp"><img src="/assets/img/explainer-workspace.webp" alt="Project Explainer project desk: three sample repos and a folder or ZIP upload area." loading="lazy" width="1440" height="900"></a><figcaption>The project desk: try a sample or upload a folder / ZIP.</figcaption></figure>
 <p><a href="https://github.com/zayzyyazy/Project-explainer2">Code and notes on GitHub</a> · <a href="https://github.com/zayzyyazy/project-explainer">Earlier desktop version</a></p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="why-i-built-it">Why I built it</h3></div>
+<div class="head"><span class="date"><u>April 2026</u></span><h3 id="why-i-built-it">Why I built it</h3></div>
 <p>I used this one heavily for a good while, before I moved to tracking my things another way, and I found it really usable.</p>
 </div>
