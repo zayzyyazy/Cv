@@ -1,6 +1,7 @@
 # One entry per update, any order. See WRITING.md.
 - date: 2026-12-27
   title: A new look, a study mode for notes and a side panel
+  short: New look
   project: course-dashboard
   text: "Added on 27 December: new colours with a light and a dark mode, a side panel that closes, and notes sorted by lecture that can be studied in order. The study material for six courses was rebuilt too."
   images:
@@ -9,6 +10,7 @@
     - { src: study-notes-columns, w: 500, h: 737, label: "Notes by course and lecture." }
 - date: 2026-12-26
   title: New practice in Course Dashboard
+  short: Drills
   project: course-dashboard
   text: "Added on 26 December: walk me through a topic, a spot-the-wrong-statement drill and day streaks."
   images:
@@ -24,6 +26,7 @@
   title: Added why I built each project
 - date: 2026-12-25
   title: Must-know list, wrap-up and Python practice
+  short: Must-know
   project: course-dashboard
   text: "Added on 25 December: a must-know list per lecture, a wrap-up that carries one example through it, and Python practice that goes from easy to hard."
   images:
@@ -31,5 +34,6 @@
     - { src: study-wrapup, w: 1600, h: 1075, label: "One example carried through the whole lecture, for after it has been studied." }
 - date: 2026-12-24
   title: A daily study plan and practice for the rebuild
+  short: Study plan
   project: course-dashboard
   text: "Rebuilding Course Dashboard: added a daily study plan, a timer, practice, a check that every slide is covered and a guide per course."

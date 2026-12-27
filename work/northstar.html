@@ -11,37 +11,37 @@ title: "NorthStar"
 <p class="box-meta"><b>My part:</b> Portfolio system with synthetic data.<br><b>Built with:</b> n8n, JavaScript rules, Ollama, human review forms</p>
 <p class="box-meta"><a href="https://github.com/zayzyyazy/n8n-northstar-human-review"><img class="pixel" src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></p>
 <ul class="jump" aria-label="Contents">
-{% include jump.html project="northstar" %}<li><a href="#a-damaged-return">A damaged return</a></li>
-<li><a href="#when-should-a-rule-change">When should a rule change?</a></li>
-<li><a href="#what-i-built">What I built</a></li>
-<li><a href="#the-problem">The problem</a></li>
-<li><a href="#how-it-works">How it works</a></li>
-<li><a href="#what-i-found-interesting">What I found interesting</a></li>
-<li><a href="#an-example">An example</a></li>
-</ul>
+<li><a href="#a-damaged-return">1.1 Example case</a></li>
+<li><a href="#when-should-a-rule-change">1.2 Rule changes</a></li>
+<li><a href="#what-i-built">1.3 My build</a></li>
+<li><a href="#the-problem">1.4 Problem</a></li>
+<li><a href="#how-it-works">1.5 How it works</a></li>
+<li><a href="#what-i-found-interesting">1.6 Findings</a></li>
+<li><a href="#an-example">1.7 Example</a></li>
+{% include jump.html project="northstar" %}</ul>
 </div>
 {% include updates.html project="northstar" %}
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="a-damaged-return">A damaged return</h3></div>
+<div class="head"><span class="date"><u>19 Dec 2026</u></span><h3 id="a-damaged-return">A damaged return</h3></div>
 <p>In a synthetic scenario, an item has major damage. The hard rule sends it to <code>MANUAL_REVIEW</code>. A malformed model response also falls back to manual review. The workflow records recommendations and decisions; it does not issue refunds or change inventory.</p>
 <figure><a href="/assets/img/northstar-n8n.webp"><img src="/assets/img/northstar-n8n.webp" alt="NorthStar decision, review and correction-analysis paths." width="1500" height="919"></a><figcaption>The actual n8n canvas, with decision and policy-review paths.</figcaption></figure>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="when-should-a-rule-change">When should a rule change?</h3></div>
+<div class="head"><span class="date"><u>Documented Sep–Oct 2026</u></span><h3 id="when-should-a-rule-change">When should a rule change?</h3></div>
 <p>Suppose a reviewer corrects the recommendation for return A twice and for return B once. That is two distinct returns, so the pattern does not generate a candidate. Adding a matching correction for return C reaches the three-distinct-return threshold. The proposed rule stays <code>PENDING</code> until manager approval.</p>
 <figure><a href="/assets/img/northstar-review-loop.webp"><img src="/assets/img/northstar-review-loop.webp" alt="Candidate readiness, pending candidate and separate approval branch on the NorthStar canvas." width="696" height="567"></a><figcaption>The correction and approval paths. Candidate generation is separate from activating a learned policy.</figcaption></figure>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="what-i-built">What I built</h3></div>
+<div class="head"><span class="date"><u>Documented Sep–Oct 2026</u></span><h3 id="what-i-built">What I built</h3></div>
 <ul><li>The decision workflow, catalogue lookup, recovery-versus-scrap calculation and policy matching.</li><li>The constrained model step and final decision guardrails, including fallback for malformed output.</li><li>The employee review loop, override history, deterministic correction-pattern analysis and manager approval branch.</li></ul>
 <p>The review threshold and approval step deliberately slow down changes to the rules. Corrections are analysed by deterministic JavaScript. The manager approval screen is still a prototype and does not show the supporting corrections yet.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="the-problem">The problem</h3></div>
+<div class="head"><span class="date"><u>Documented Sep–Oct 2026</u></span><h3 id="the-problem">The problem</h3></div>
 <p>Deciding what to do with a returned item mixes fixed restrictions with judgment. An unconstrained AI recommendation can ignore rules that must never be broken; a fully manual process repeats the same lookups and calculations for every return.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="how-it-works">How it works</h3></div>
+<div class="head"><span class="date"><u>Documented Sep–Oct 2026</u></span><h3 id="how-it-works">How it works</h3></div>
 <p>An n8n workflow where hard rules run first, a local model recommends an action within those limits, guardrails resolve the result, and an employee accepts or overrides it. Repeated corrections can become new policies, but only after a manager approves them.</p>
 <ol>
 <li><strong>Return form.</strong> Inspection details for one returned item. <span class="date">On form submission</span></li>
@@ -60,11 +60,11 @@ title: "NorthStar"
 </ol>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
+<div class="head"><span class="date"><u>Documented Sep–Oct 2026</u></span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
 <p>The model never acts on its own output. Learning from corrections is plain deterministic JavaScript, not model training, and a proposed policy stays PENDING until a manager approves it.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="an-example">An example</h3></div>
+<div class="head"><span class="date"><u>Documented Sep–Oct 2026</u></span><h3 id="an-example">An example</h3></div>
 <p class="date">AI said SCRAP for a high-value, damaged item</p>
 <pre><code>{
   &quot;action&quot;: &quot;MANUAL_REVIEW&quot;,

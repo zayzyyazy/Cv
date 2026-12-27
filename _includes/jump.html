@@ -1,2 +1,2 @@
-{% assign list = site.data.updates | where: "project", include.project | sort: "date" | reverse %}{% for u in list %}<li><a href="#{{ u.title | slugify }}">{{ u.title }}</a></li>
+{% assign list = site.data.updates | where: "project", include.project | sort: "date" %}{% for u in list %}<li><a href="#{{ u.title | slugify }}">2.{{ forloop.index }} {{ u.short | default: u.title }}</a></li>
 {% endfor %}

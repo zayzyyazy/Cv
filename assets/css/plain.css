@@ -75,3 +75,4 @@ h4 { font-size:.95rem; color:#111; margin:1.5rem 0 .5rem; }
 .entry .head h3 { text-decoration:none; }
 .entry .head .date u { text-decoration-color:#bbb; text-underline-offset:3px; }
 .pinned + .entry { border-top:0; margin-top:0; padding-top:0; }
+.jump { list-style:none; padding:0; }

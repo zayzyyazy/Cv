@@ -8,9 +8,13 @@
   name: "Course Dashboard"
   line: "My own study system, a year in daily use."
 - slug: inbound
+  latest: "2026-10-04"
+  latest_label: "October 2026"
   name: "Inbound voice operations"
   line: "A phone agent that grew into my own project."
 - slug: scheduler
+  latest: "2026-10-04"
+  latest_label: "October 2026"
   name: "Appointment Scheduler"
   line: "An outbound agent that books while you're still on the phone."
 - slug: call-control-centers
@@ -27,11 +31,17 @@
   name: "Incident Room"
   line: "A hackathon build about confident agents."
 - slug: paperguard
+  latest: "2026-12-19"
+  latest_label: "19 Dec 2026"
   name: "PaperGuard"
   line: "It checks a document and admits when it is not sure."
 - slug: waybill
+  latest: "2026-12-19"
+  latest_label: "19 Dec 2026"
   name: "Waybill"
   line: "Which orders need attention, and why."
 - slug: northstar
+  latest: "2026-12-19"
+  latest_label: "19 Dec 2026"
   name: "NorthStar"
   line: "Rules and human review for AI-assisted return decisions."

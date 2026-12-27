@@ -11,23 +11,23 @@ title: "Appointment Scheduler"
 <p class="box-meta"><b>My part:</b> Previous job. The consultation-to-booking path, proven end to end as a proof of concept.<br><b>Built with:</b> a voice agent workflow platform, function stages, a calendar backend<br><b>Status:</b> Production work · proof of concept proven end to end</p>
 <p class="box-meta"><a href="https://github.com/zayzyyazy/voice-agent-appointment-scheduler"><img class="pixel" src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></p>
 <ul class="jump" aria-label="Contents">
-{% include jump.html project="scheduler" %}<li><a href="#the-problem">The problem</a></li>
-<li><a href="#how-it-works">How it works</a></li>
-<li><a href="#what-i-built">What I built</a></li>
-<li><a href="#what-i-found-interesting">What I found interesting</a></li>
-<li><a href="#an-example">An example</a></li>
-<li><a href="#screenshots">Screenshots</a></li>
-<li><a href="#a-second-outbound-flow-case-routing">A second outbound flow: case routing</a></li>
-<li><a href="#why-i-built-it">Why I built it</a></li>
-</ul>
+<li><a href="#why-i-built-it">1.1 Idea</a></li>
+<li><a href="#the-problem">1.2 Problem</a></li>
+<li><a href="#how-it-works">1.3 How it works</a></li>
+<li><a href="#what-i-built">1.4 My build</a></li>
+<li><a href="#what-i-found-interesting">1.5 Findings</a></li>
+<li><a href="#an-example">1.6 Example</a></li>
+<li><a href="#screenshots">1.7 Screens</a></li>
+<li><a href="#a-second-outbound-flow-case-routing">1.8 Case routing</a></li>
+{% include jump.html project="scheduler" %}</ul>
 </div>
 {% include updates.html project="scheduler" %}
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="the-problem">The problem</h3></div>
+<div class="head"><span class="date"><u>Documented October 2026</u></span><h3 id="the-problem">The problem</h3></div>
 <p>Production call review kept showing callers interested in a consultation appointment, but the answer was an email or a callback promise: someone should follow up. A voice agent that only collects interest leaves the work undone, and one that confirms too early creates appointments that don't exist.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="how-it-works">How it works</h3></div>
+<div class="head"><span class="date"><u>Documented October 2026</u></span><h3 id="how-it-works">How it works</h3></div>
 <p>An outbound workflow. A consultation dialogue decides whether the caller wants an appointment, a deterministic function stage calls create_appointment with field-bound arguments, and a junction checks appointment_created before anything is confirmed. Behind the tool, the backend handled availability, re-checked it right before booking, created the appointment and returned success or failure.</p>
 <figure><a href="/assets/img/va-scheduler-workflow.webp"><img src="/assets/img/va-scheduler-workflow.webp" alt="The real outbound scheduling workflow, heavily redacted: start, get_now, consultation and appointment-choice dialogues, appointment function, result junction, success field setters and completion, with numbered markers." loading="lazy" width="1444" height="1142"></a><figcaption>The real workflow canvas, cropped and heavily redacted. Prompt bodies and identifying wording are removed. The flow runs from the greeting through the consultation question to booking, with separate exits for no interest, no appointment and technical failure.</figcaption></figure>
 <ol>
@@ -44,7 +44,7 @@ title: "Appointment Scheduler"
 </ol>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="what-i-built">What I built</h3></div>
+<div class="head"><span class="date"><u>Documented October 2026</u></span><h3 id="what-i-built">What I built</h3></div>
 <ul>
 <li>Built the consultation-to-booking path in the workflow, with no-interest and no-appointment exits so the workflow wouldn't create false calendar tasks.</li>
 <li>Connected a deterministic appointment function stage and mapped caller, phone, customer, call, session, reason and current-time context into structured tool arguments.</li>
@@ -53,11 +53,11 @@ title: "Appointment Scheduler"
 </ul>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
+<div class="head"><span class="date"><u>Documented October 2026</u></span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
 <p>The hard part wasn't date small talk. It was keeping speech aligned with system state: the model handles conversation and date language, but calendar state stays deterministic, and the agent can't say “you're booked” until the tool says so.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="an-example">An example</h3></div>
+<div class="head"><span class="date"><u>Documented October 2026</u></span><h3 id="an-example">An example</h3></div>
 <p class="date">From the public reconstruction · booking result</p>
 <pre><code>// tool succeeded
 { &quot;bookingStatus&quot;: &quot;confirmed&quot;, &quot;usecaseSuccessful&quot;: true,
@@ -67,12 +67,12 @@ title: "Appointment Scheduler"
 { &quot;bookingStatus&quot;: &quot;not_confirmed&quot;, &quot;usecaseSuccessful&quot;: false }</code></pre>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="screenshots">Screenshots</h3></div>
+<div class="head"><span class="date"><u>Documented October 2026</u></span><h3 id="screenshots">Screenshots</h3></div>
 <figure><a href="/assets/img/va-scheduler-bindings.webp"><img src="/assets/img/va-scheduler-bindings.webp" alt="Sanitized appointment tool binding: name, phone, reason, call_id, session_id and customer_id bound to workflow fields or literals." loading="lazy" width="1500" height="760"></a><figcaption>Sanitized from the real export: the booking tool gets structured arguments from workflow fields, not from the transcript. This matters because a booking tool filled from free text can get a name or number wrong without anyone noticing.</figcaption></figure>
 <figure><a href="/assets/img/va-scheduler-topology.webp"><img src="/assets/img/va-scheduler-topology.webp" alt="Stage list rendered from a workflow export: consultation dialogues, create_appointment function, exits, success and completion field setters." loading="lazy" width="1600" height="900"></a><figcaption>Stage list rendered from a real workflow export (not a UI screenshot). It shows that a success field is only set after the booking step has answered.</figcaption></figure>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="a-second-outbound-flow-case-routing">A second outbound flow: case routing</h3></div>
+<div class="head"><span class="date"><u>Documented October 2026</u></span><h3 id="a-second-outbound-flow-case-routing">A second outbound flow: case routing</h3></div>
 <p>I also built an outbound workflow for calling back cases that had been rejected or declined. It had to keep three things apart: why the case was rejected, whether the person is interested now, and whether an action was actually confirmed. Interest, refusal, call later, wrong number and unclear reason each have their own path, and if an action fails, a ticket is raised for a person.</p>
 <figure><a href="/assets/img/va-routing-workflow.png"><img src="/assets/img/va-routing-workflow.png" alt="The workflow canvas, with prompt text and identifying wording removed." loading="lazy" width="1605" height="1375"></a><figcaption>The workflow canvas, with prompt text and identifying wording removed. The many branches are the different answers a person can give.</figcaption></figure>
 <figure><a href="/assets/img/va-routing-topology.png"><img src="/assets/img/va-routing-topology.png" alt="The same flow as a list of stages: what each step does and where it leads." loading="lazy" width="1600" height="1610"></a><figcaption>The same flow as a list of stages: what each step does and where it leads.</figcaption></figure>
@@ -81,6 +81,6 @@ title: "Appointment Scheduler"
 <p><a href="https://github.com/zayzyyazy/voice-agent-appointment-scheduler">Code and notes on GitHub</a></p>
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>Earlier</u></span><h3 id="why-i-built-it">Why I built it</h3></div>
+<div class="head"><span class="date"><u>Documented October 2026</u></span><h3 id="why-i-built-it">Why I built it</h3></div>
 <p>I built the whole outbound agent workflow and the outbound dashboard. So that the agent could book appointments, I wrote a Google script connected to Google Calendar. It first checks the free slots against when people actually work, and then saves the appointment.</p>
 </div>
