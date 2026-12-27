@@ -1,0 +1,6 @@
+<ul class="updates">
+{% assign updates = site.data.updates | sort: "date" | reverse %}
+{% for u in updates limit: include.limit %}
+  <li><span class="date">{% if u.month %}{{ u.date | date: "%b %Y" }}{% else %}{{ u.date | date: "%-d %b %Y" }}{% endif %}</span><span>{% if u.link %}<a href="{{ u.link }}">{{ u.text }}</a>{% else %}{{ u.text }}{% endif %}</span></li>
+{% endfor %}
+</ul>

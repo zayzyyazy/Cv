@@ -1,3 +1,13 @@
+# Adding an update to the blog
+
+Add three lines to `_data/updates.yml` (the link is optional). It shows on `/blog/`, and the newest four on the home page.
+
+    - date: 2027-01-10
+      text: What happened, in one line.
+      link: /work/course-dashboard.html
+
+Everything in this file is public once it is on `main`.
+
 # Adding a post
 
 Create `_posts/YYYY-MM-DD-short-name.md`:

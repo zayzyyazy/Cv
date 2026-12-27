@@ -1,0 +1,17 @@
+# One line per update, any order. See WRITING.md.
+- date: 2026-12-26
+  text: Added what is new in my lecture study dashboard over the last six months.
+  link: /work/course-dashboard.html
+- date: 2026-12-26
+  text: Added to the project pages why I built each project.
+- date: 2026-12-19
+  text: "Published an essay: Did we choose the bot?"
+  link: https://medium.com/@rmfzzwg/did-we-choose-the-bot-f2c221ca38ec
+- date: 2026-08-01
+  month: true
+  text: "Wrote: They were not born like this."
+  link: /writing/they-were-not-born-like-this/
+- date: 2026-02-01
+  month: true
+  text: "Wrote: System Error."
+  link: /writing/system-error/
