@@ -6,7 +6,6 @@
   images:
     - { src: study-walk-through, w: 1116, h: 1071, label: "Walk me through a topic: say it first, then check." }
     - { src: study-dont-mix, w: 744, h: 498, label: "Don't mix these up: find the statement that is off." }
-    - { src: study-streaks, w: 1600, h: 895, label: "Streaks and progress per course." }
 - date: 2026-12-27
   title: Started rebuilding my lecture study dashboard
   project: course-dashboard
