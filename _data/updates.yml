@@ -6,7 +6,7 @@
   images:
     - { src: study-look-before, w: 1280, h: 840, label: "Before: a course page in the old look." }
     - { src: study-look-after, w: 1280, h: 840, label: "After: the new colours and side panel, with my own figures covered." }
-    - { src: study-notes-columns, w: 551, h: 991, label: "Notes by course and lecture." }
+    - { src: study-notes-columns, w: 500, h: 737, label: "Notes by course and lecture." }
 - date: 2026-12-26
   title: New practice in my study dashboard
   project: course-dashboard
