@@ -1,30 +1,25 @@
 ---
 layout: default
-title: "Call quality review app"
+title: "AI Call QA Cockpit"
 ---
 <p><a href="/">← Zara Selim</a></p>
-<nav class="box" id="top" aria-label="Summary and sections">
-<h1 class="box-title"><span>Call quality review app</span></h1>
-<div class="box-body">
+<div class="pinned" id="top">
+<p class="date">Pinned</p>
+<h1>AI Call QA Cockpit</h1>
+{% include last-updated.html project="call-qa" %}
 <p>The same mistake hides across many calls. This pins it to the exact moment, links it to other calls and keeps track of what was changed to fix it.</p>
 <p class="box-meta"><b>My part:</b> The app, the call pipeline and the evidence model.<br><b>Built with:</b> Tauri 2, React, TypeScript, Rust, OpenAI API<br><b>Status:</b> Desktop app · later evolved into a domain-specific version</p>
-<ul>
-<li><a href="#why-i-built-it">Why I built it</a></li>
-<li><a href="#the-problem">The problem</a></li>
-<li><a href="#how-it-works">How it works</a></li>
-<li><a href="#what-i-built">What I built</a></li>
-<li><a href="#what-i-found-interesting">What I found interesting</a></li>
-<li><a href="https://github.com/zayzyyazy/ai-call-qa-cockpit"><img class="pixel" src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></li>
-</ul>
+<p class="box-meta"><a href="https://github.com/zayzyyazy/ai-call-qa-cockpit"><img class="pixel" src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></p>
 </div>
-</nav>
-<h2 id="why-i-built-it">Why I built it <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
-<p>I didn't want so many scattered projects. This is the idea the inbound dashboard later grew out of.</p>
-<h2 id="the-problem">The problem <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+{% include updates.html project="call-qa" %}
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="the-problem">The problem</h3></div>
 <p>Improving a voice or support agent means listening to calls, writing down what went wrong, and noticing when the same problem keeps coming back. Usually that lives in scattered notes, and patterns across calls get lost.</p>
-<h2 id="how-it-works">How it works <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+</div>
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="how-it-works">How it works</h3></div>
 <p>A desktop app that imports call recordings, transcribes them, drafts an analysis (caller intent, call result, main issue, likely root cause), and lets a reviewer correct it, pin evidence to moments in the call, and link issues across calls. Experiments track which prompt or workflow change was tried for which issue.</p>
-<h3>Conceptual flow</h3>
+<h4>Conceptual flow</h4>
 <ol>
 <li><strong>Call recording</strong> copied into app storage</li>
 <li><strong>Speech-to-text</strong> </li>
@@ -34,12 +29,21 @@ title: "Call quality review app"
 <li><strong>Experiments + meeting-ready summaries</strong> </li>
 </ol>
 <p class="date">A simplified overview of the app's review loop, not a diagram of the code. No screenshots: the app is built to hold real call recordings.</p>
-<h2 id="what-i-built">What I built <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+</div>
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="what-i-built">What I built</h3></div>
 <ul>
 <li>The app itself: Tauri 2 shell, React/TypeScript interface and Rust side.</li>
 <li>The call ingest and draft pipeline, the call-review prompt and the editable AI analysis.</li>
 <li>The issue, evidence and experiment model that ties findings back to specific calls.</li>
 </ul>
-<h2 id="what-i-found-interesting">What I found interesting <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+</div>
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
 <p>The AI output is treated as a starting point a reviewer corrects, not as the answer. The value is in the evidence trail: which moment in which call shows the problem, and what was changed because of it. It later became the base for a more domain-specific version.</p>
 <p><a href="https://github.com/zayzyyazy/ai-call-qa-cockpit">Code and notes on GitHub</a></p>
+</div>
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="why-i-built-it">Why I built it</h3></div>
+<p>I didn't want so many scattered projects. This is the idea the inbound dashboard later grew out of.</p>
+</div>

@@ -1,0 +1,10 @@
+<ul class="projects">
+{% assign dated = site.data.updates | sort: "date" | reverse %}
+{% assign done = "|" %}
+{% for u in dated %}{% if u.project %}{% capture key %}|{{ u.project }}|{% endcapture %}{% unless done contains key %}{% assign done = done | append: u.project | append: "|" %}{% assign p = site.data.projects | where: "slug", u.project | first %}
+  <li><a href="/work/{{ p.slug }}.html">{{ p.name }}</a>: {{ p.line }} <span class="date">Last updated: {{ u.date | date: "%-d %b %Y" }}</span></li>
+{% endunless %}{% endif %}{% endfor %}
+{% for p in site.data.projects %}{% capture key %}|{{ p.slug }}|{% endcapture %}{% unless done contains key %}
+  <li><a href="/work/{{ p.slug }}.html">{{ p.name }}</a>: {{ p.line }}</li>
+{% endunless %}{% endfor %}
+</ul>

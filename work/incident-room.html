@@ -1,32 +1,25 @@
 ---
 layout: default
-title: "AI agent action checker"
+title: "Incident Room"
 ---
 <p><a href="/">← Zara Selim</a></p>
-<nav class="box" id="top" aria-label="Summary and sections">
-<h1 class="box-title"><span>AI agent action checker</span></h1>
-<div class="box-body">
+<div class="pinned" id="top">
+<p class="date">Pinned</p>
+<h1>Incident Room</h1>
+{% include last-updated.html project="incident-room" %}
 <p>The agent sounded sure and the customer believed it. The tool behind it had done nothing. Investigators look at the words and the actions separately, so one can't talk the other round.</p>
 <p class="box-meta"><b>My part:</b> Hackathon project with a teammate. I started it and worked mainly on the investigation side.<br><b>Built with:</b> Next.js, TypeScript, MongoDB, LangGraph<br><b>Status:</b> Team hackathon project · deployed demo</p>
-<ul>
-<li><a href="#why-i-built-it">Why I built it</a></li>
-<li><a href="#the-problem">The problem</a></li>
-<li><a href="#how-it-works">How it works</a></li>
-<li><a href="#what-i-built">What I built</a></li>
-<li><a href="#what-i-found-interesting">What I found interesting</a></li>
-<li><a href="#an-example">An example</a></li>
-<li><a href="#screenshots">Screenshots</a></li>
-<li><a href="https://github.com/zayzyyazy/Incident-Room"><img class="pixel" src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></li>
-</ul>
+<p class="box-meta"><a href="https://github.com/zayzyyazy/Incident-Room"><img class="pixel" src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></p>
 </div>
-</nav>
-<h2 id="why-i-built-it">Why I built it <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
-<p>I built it for a hackathon, but it shows a lot of how I think.</p>
-<h2 id="the-problem">The problem <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+{% include updates.html project="incident-room" %}
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="the-problem">The problem</h3></div>
 <p>AI support and voice agents can confidently tell a customer “your order is placed” while the tool call behind it did nothing. The conversation looks successful; the backend shows a no-op. Nobody notices until the customer does.</p>
-<h2 id="how-it-works">How it works <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+</div>
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="how-it-works">How it works</h3></div>
 <p>An investigation desk that captures a failed interaction as structured evidence in three layers (the conversation, the tool calls and side effects, and the customer context), then runs investigation agents that look at those layers separately before a judge compares them and writes a report.</p>
-<h3>Conceptual flow</h3>
+<h4>Conceptual flow</h4>
 <ol>
 <li><strong>Failed chat or imported call</strong> </li>
 <li><strong>Three-layer evidence</strong> conversation · execution · customer</li>
@@ -36,15 +29,21 @@ title: "AI agent action checker"
 <li><strong>Cause finding + PDF report for a person</strong> </li>
 </ol>
 <p class="date">A simplified view of the investigation. The real system runs several agents in Band rooms with fallbacks.</p>
-<h2 id="what-i-built">What I built <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+</div>
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="what-i-built">What I built</h3></div>
 <ul>
 <li>Built with a teammate for the Band of Agents Hackathon. I started the project and worked mainly on the investigation side.</li>
 <li>The three-layer evidence model and the contradiction analysis between what was said and what the tools did.</li>
 <li>The multi-room investigation flow, the incident and evidence views, and the audit report output.</li>
 </ul>
-<h2 id="what-i-found-interesting">What I found interesting <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+</div>
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
 <p>Evidence is split before anyone interprets it: agents reading the transcript don't see the tool trace, and vice versa. That keeps the conversation from talking the investigation into believing it worked.</p>
-<h2 id="an-example">An example <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+</div>
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="an-example">An example</h3></div>
 <p class="date">Customer heard success; tool trace says otherwise</p>
 <pre><code>Assistant: &quot;Great news, I've placed your order.&quot;
 
@@ -53,6 +52,13 @@ title: "AI agent action checker"
   &quot;sideEffectCreated&quot;: false,
   &quot;failureClass&quot;: &quot;noop_side_effect&quot;
 }</code></pre>
-<h2 id="screenshots">Screenshots <a class="top" href="#top" aria-label="Back to top">▲</a></h2>
+</div>
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="screenshots">Screenshots</h3></div>
 <figure><a href="/assets/img/incident-timeline.webp"><img src="/assets/img/incident-timeline.webp" alt="Incident Room timeline for a demo call: the agent confirms a rescheduled appointment, but the reschedule tool returned a 503 and no appointment or CRM record was created." loading="lazy" width="1400" height="569"></a><figcaption>From the app, with a fictional demo call: the agent says “you're rescheduled”, the tool returned a 503, and nothing was created.</figcaption></figure>
 <p><a href="https://github.com/zayzyyazy/Incident-Room">Code and notes on GitHub</a> · <a href="https://incident-room.vercel.app">Demo</a></p>
+</div>
+<div class="entry">
+<div class="head"><span class="date">Earlier</span><h3 id="why-i-built-it">Why I built it</h3></div>
+<p>I built it for a hackathon, but it shows a lot of how I think.</p>
+</div>

@@ -1,0 +1,2 @@
+{% assign last = site.data.updates | where: "project", include.project | sort: "date" | last %}
+{% if last %}<p class="date">Last updated: {{ last.date | date: "%-d %b %Y" }}</p>{% endif %}

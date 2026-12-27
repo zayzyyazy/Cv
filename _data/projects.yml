@@ -1,0 +1,31 @@
+# Name and one line per project. The list on the home page sorts itself by the newest dated entry in updates.yml.
+- slug: explainer
+  name: "Project Explainer OS"
+  line: "It reads the code before any AI gets to guess."
+- slug: course-dashboard
+  name: "Course Dashboard"
+  line: "My own study system, a year in daily use."
+- slug: inbound
+  name: "Inbound voice operations"
+  line: "A phone agent that grew into my own project."
+- slug: scheduler
+  name: "Appointment Scheduler"
+  line: "An outbound agent that books while you're still on the phone."
+- slug: call-control-centers
+  name: "Call control centers"
+  line: "Two dashboards for the calls before and after."
+- slug: call-qa
+  name: "AI Call QA Cockpit"
+  line: "Where the inbound dashboard started."
+- slug: incident-room
+  name: "Incident Room"
+  line: "A hackathon build about confident agents."
+- slug: paperguard
+  name: "PaperGuard"
+  line: "It checks a document and admits when it is not sure."
+- slug: waybill
+  name: "Waybill"
+  line: "Which orders need attention, and why."
+- slug: northstar
+  name: "NorthStar"
+  line: "Rules and human review for AI-assisted return decisions."

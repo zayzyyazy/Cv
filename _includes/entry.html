@@ -1,0 +1,7 @@
+<li>
+  <div class="head"><span class="date">{% if u.month %}{{ u.date | date: "%b %Y" }}{% else %}{{ u.date | date: "%-d %b %Y" }}{% endif %}</span><span class="title">{% if u.link %}<a href="{{ u.link }}">{{ u.title }}</a>{% else %}{{ u.title }}{% endif %}</span></div>
+  {% unless include.short %}
+    {% if u.text %}<p>{{ u.text }}</p>{% endif %}
+    {% for i in u.images %}<figure{% if i.w < 800 %} style="max-width:18rem"{% endif %}><a href="/assets/img/updates/{{ i.src }}.jpg"><img src="/assets/img/updates/{{ i.src }}.jpg" alt="{{ i.label | escape }}" loading="lazy" width="{{ i.w }}" height="{{ i.h }}"></a><figcaption>{{ i.label }}</figcaption></figure>{% endfor %}
+  {% endunless %}
+</li>

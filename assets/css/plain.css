@@ -67,3 +67,14 @@ figcaption { margin-top:.65rem; }
 .updates .title { color:#111; text-decoration:underline; text-decoration-color:#ccc; text-underline-offset:3px; }
 .updates p { margin:.4rem 0; }
 .updates figure { margin:1rem 0 1.5rem; }
+/* project pages: pinned summary, then dated entries */
+.pinned { margin-bottom:2rem; }
+.pinned h1 { margin-bottom:.5rem; }
+.pinned .box-meta a + a { margin-left:0; }
+.pinned { border-bottom:1px solid #e5e5e5; padding-bottom:1rem; }
+.entry { border-top:1px solid #e5e5e5; padding-top:1.25rem; margin-top:1.75rem; }
+.entry .head { display:flex; gap:1rem; align-items:baseline; }
+.entry .head .date { flex:0 0 6.5rem; }
+.entry .head h3 { margin:0; font-family:inherit; font-size:inherit; font-weight:400; text-decoration:underline; text-decoration-color:#ccc; text-underline-offset:3px; }
+h4 { font-size:.95rem; color:#111; margin:1.5rem 0 .5rem; }
+.projects .date { display:block; font-size:.78rem; }
