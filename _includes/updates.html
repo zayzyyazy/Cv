@@ -1,4 +1,2 @@
 {% assign list = site.data.updates | where: "project", include.project | sort: "date" | reverse %}
-{% if list.size > 0 %}<ul class="updates">
 {% for u in list %}{% include entry.html %}{% endfor %}
-</ul>{% endif %}

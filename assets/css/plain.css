@@ -59,14 +59,6 @@ figcaption { margin-top:.65rem; }
 .viewer p { margin:0; padding:.6rem 0; font-size:.85rem; color:#777; max-height:22vh; overflow:auto; }
 .viewer p:empty { display:none; }
 .projects li { margin-bottom:.5rem; }
-/* updates: date and underlined title, pictures below */
-.updates { list-style:none; padding:0; }
-.updates li { margin-bottom:.75rem; }
-.updates .head { display:flex; gap:1rem; }
-.updates .date { flex:0 0 6.5rem; padding-top:.1rem; }
-.updates .title { color:#111; text-decoration:underline; text-decoration-color:#ccc; text-underline-offset:3px; }
-.updates p { margin:.4rem 0; }
-.updates figure { margin:1rem 0 1.5rem; }
 /* project pages: pinned summary, then dated entries */
 .pinned { margin-bottom:2rem; }
 .pinned h1 { margin-bottom:.5rem; }
@@ -78,3 +70,8 @@ figcaption { margin-top:.65rem; }
 .entry .head h3 { margin:0; font-family:inherit; font-size:inherit; font-weight:400; text-decoration:underline; text-decoration-color:#ccc; text-underline-offset:3px; }
 h4 { font-size:.95rem; color:#111; margin:1.5rem 0 .5rem; }
 .projects .date { display:block; font-size:.78rem; }
+.jump { font-size:.9rem; margin:1rem 0 0; }
+.jump li { margin-bottom:.15rem; }
+.entry .head h3 { text-decoration:none; }
+.entry .head .date u { text-decoration-color:#bbb; text-underline-offset:3px; }
+.pinned + .entry { border-top:0; margin-top:0; padding-top:0; }

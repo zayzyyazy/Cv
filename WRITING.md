@@ -1,6 +1,6 @@
 # Adding a diary entry
 
-Add an entry to `_data/updates.yml`. Only `date` and `title` are needed. With `project: <file name in work/>` it appears on that project page (newest first), sets "Last updated" and moves the project to the top of the home list. Every entry also shows under Writing. Pictures go in `assets/img/updates/` as JPG; `w` and `h` are their pixel size.
+Add an entry to `_data/updates.yml`. Only `date` and `title` are needed. With `project: <file name in work/>` it appears on that project page (newest first), sets "Last updated" and moves the project to the top of the home list. Entries show only on their project page; Writing is for essays and notes. Pictures go in `assets/img/updates/` as JPG; `w` and `h` are their pixel size.
 
     - date: 2027-01-10
       title: A short title

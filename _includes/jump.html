@@ -1,0 +1,2 @@
+{% assign list = site.data.updates | where: "project", include.project | sort: "date" | reverse %}{% for u in list %}<li><a href="#{{ u.title | slugify }}">{{ u.title }}</a></li>
+{% endfor %}

@@ -1,11 +1,6 @@
-<ul class="updates">
-{% assign list = site.data.updates | sort: "date" | reverse %}
-{% assign before = 99999999 %}
-{% for u in list limit: include.limit %}
-  {% assign day = u.date | date: "%Y%m%d" | plus: 0 %}
-  {% for post in site.posts %}{% assign pd = post.date | date: "%Y%m%d" | plus: 0 %}{% if pd < before and pd >= day %}{% include post-entry.html %}{% endif %}{% endfor %}
-  {% include entry.html %}
-  {% assign before = day %}
+<ul class="posts" id="writing">
+  <li><a href="https://medium.com/@rmfzzwg/did-we-choose-the-bot-f2c221ca38ec">Did we choose the bot?</a><br><span class="date">Dec 2026 · on Medium</span></li>
+{% for post in site.posts %}
+  <li><a href="{{ post.url }}">{{ post.title }}</a><br><span class="date">{{ post.date | date: "%b %Y" }} · {{ post.topics | join: ", " }}</span></li>
 {% endfor %}
-{% for post in site.posts %}{% assign pd = post.date | date: "%Y%m%d" | plus: 0 %}{% if pd < before %}{% include post-entry.html %}{% endif %}{% endfor %}
 </ul>

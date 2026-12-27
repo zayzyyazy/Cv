@@ -9,10 +9,16 @@ title: "Call control centers"
 {% include last-updated.html project="call-control-centers" %}
 <p>A call ends and the work isn't done. Who was reached, who needs another try, and what did we promise and not do? Two dashboards that answer with the next step.</p>
 <p class="box-meta"><b>My part:</b> Previous job. Calling rules, a work queue and evidence for every result.<br><b>Built with:</b> Node.js, React, SQLite, a voice-agent platform API</p>
+<ul class="jump" aria-label="Contents">
+{% include jump.html project="call-control-centers" %}<li><a href="#before-the-call">Before the call</a></li>
+<li><a href="#after-the-call">After the call</a></li>
+<li><a href="#built-with">Built with</a></li>
+<li><a href="#why-i-built-it">Why I built it</a></li>
+</ul>
 </div>
 {% include updates.html project="call-control-centers" %}
 <div class="entry">
-<div class="head"><span class="date">Earlier</span><h3 id="before-the-call">Before the call</h3></div>
+<div class="head"><span class="date"><u>Earlier</u></span><h3 id="before-the-call">Before the call</h3></div>
 <p>Staff select who to call, review the list and explicitly start it. A background worker places one call at a time. Eligibility is checked again before dialing, taking into account do-not-call requests, previous attempts, appointments, shared numbers and callback timing.</p>
 <figure><a href="/assets/img/call-approved-demo.png"><img src="/assets/img/call-approved-demo.png" alt="An approved synthetic call list with zero calls made and two waiting." width="820" height="349"></a><figcaption>Isolated demo of the scheduling interface with synthetic data. Approval and starting dispatch are separate steps.</figcaption></figure>
 <p>An appointment counts as booked when the booking function confirms it. If a call result is lost or unclear, the list pauses. It avoids an automatic second attempt, at the cost of waiting for staff to resolve the uncertainty.</p>
@@ -37,7 +43,7 @@ title: "Call control centers"
 <figure><a href="/assets/img/cc-out-settings.png"><img src="/assets/img/cc-out-settings.png" alt="Settings." loading="lazy" width="1200" height="820"></a><figcaption>Settings. Calling hours and weekdays can be changed here. Safety rules that only change on the server are marked as fixed, and there is an emergency stop for all lists.</figcaption></figure>
 </div>
 <div class="entry">
-<div class="head"><span class="date">Earlier</span><h3 id="after-the-call">After the call</h3></div>
+<div class="head"><span class="date"><u>Earlier</u></span><h3 id="after-the-call">After the call</h3></div>
 <p>Finished calls are imported read-only and split into individual requests. Function results, tickets and transfers provide evidence for each request. One call can therefore contain both a finished request and one that still needs a person.</p>
 <p>For example, suppose a caller makes two requests. The first is handed off successfully. The second requires a ticket, but its creation fails. The first can be marked handled while the second remains open. Repeat calls about the same issue can join one case.</p>
 <figure><a href="/assets/img/outbound-overview.png"><img src="/assets/img/outbound-overview.png" alt="Call overview grouping outcomes and follow-up work." width="1450" height="395"></a><figcaption>Existing interface screenshot, using made-up training data.</figcaption></figure>
@@ -57,11 +63,11 @@ title: "Call control centers"
 <p>The follow-up rules are designed to trace decisions back to evidence. See <a href="/work/inbound.html">Inbound voice operations</a> for the verification and QA work inside the call.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date">Earlier</span><h3 id="built-with">Built with</h3></div>
+<div class="head"><span class="date"><u>Earlier</u></span><h3 id="built-with">Built with</h3></div>
 <p>Node.js, React, SQLite and a voice-agent platform API. The dashboard and outbound worker run as separate processes.</p>
 </div>
 <div class="entry">
-<div class="head"><span class="date">Earlier</span><h3 id="why-i-built-it">Why I built it</h3></div>
+<div class="head"><span class="date"><u>Earlier</u></span><h3 id="why-i-built-it">Why I built it</h3></div>
 <p>It was really hard to see call outcomes and attempts, or to schedule calls easily with groups from the voice platform. So I built a scheduler for the outbound calls: start them, schedule them, and see how many attempts there were and how the last call ended. It used the platform's API to make sense of transcripts, functions and what the customer wanted.</p>
 <p>For inbound calls, a plain dashboard wasn't enough to know what had gone wrong and what the customer service team should do to put it right. So I built one that shows the next step to take, based on what went wrong and on the transcript or function results.</p>
 </div>

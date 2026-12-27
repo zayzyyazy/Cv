@@ -22,9 +22,6 @@
     - { src: site-after, w: 720, h: 900, label: "After: the same page." }
 - date: 2026-12-26
   title: Added why I built each project
-- date: 2026-12-19
-  title: "Published an essay: Did we choose the bot?"
-  link: https://medium.com/@rmfzzwg/did-we-choose-the-bot-f2c221ca38ec
 - date: 2026-12-25
   title: Must-know list, wrap-up and Python practice
   project: course-dashboard
