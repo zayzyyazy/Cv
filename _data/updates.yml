@@ -4,7 +4,8 @@
   project: course-dashboard
   text: "Added on 27 December: new colours with a light and a dark mode, a side panel that closes, and notes sorted by lecture that can be studied in order. The study material for six courses was rebuilt too."
   images:
-    - { src: study-rose-panel, w: 486, h: 1008, label: "The new colours and the side panel." }
+    - { src: study-look-before, w: 1280, h: 840, label: "Before: a course page in the old look." }
+    - { src: study-look-after, w: 1280, h: 840, label: "After: the new colours and side panel, with my own figures covered." }
     - { src: study-notes-columns, w: 551, h: 991, label: "Notes by course and lecture." }
 - date: 2026-12-26
   title: New practice in my study dashboard
