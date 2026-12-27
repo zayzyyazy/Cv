@@ -59,7 +59,11 @@ figcaption { margin-top:.65rem; }
 .viewer p { margin:0; padding:.6rem 0; font-size:.85rem; color:#777; max-height:22vh; overflow:auto; }
 .viewer p:empty { display:none; }
 .projects li { margin-bottom:.5rem; }
-/* updates: one line each, date first */
+/* updates: date and underlined title, pictures below */
 .updates { list-style:none; padding:0; }
-.updates li { display:flex; gap:1rem; }
+.updates li { margin-bottom:.75rem; }
+.updates .head { display:flex; gap:1rem; }
 .updates .date { flex:0 0 6.5rem; padding-top:.1rem; }
+.updates .title { color:#111; text-decoration:underline; text-decoration-color:#ccc; text-underline-offset:3px; }
+.updates p { margin:.4rem 0; }
+.updates figure { margin:1rem 0 1.5rem; }

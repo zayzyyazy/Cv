@@ -1,17 +1,30 @@
-# One line per update, any order. See WRITING.md.
+# One entry per update, any order. See WRITING.md.
 - date: 2026-12-26
-  text: Added what is new in my lecture study dashboard over the last six months.
-  link: /work/course-dashboard.html
+  title: New practice in my study dashboard
+  project: course-dashboard
+  text: "Added on 25 and 26 December: a short must-know list per lecture, a wrap-up that carries one example through a lecture, a walk through a topic, a spot-the-wrong-statement drill and day streaks."
+  images:
+    - { src: study-walk-through, w: 1116, h: 1071, label: "Walk me through a topic: say it first, then check." }
+    - { src: study-dont-mix, w: 744, h: 498, label: "Don't mix these up: find the statement that is off." }
+    - { src: study-streaks, w: 1600, h: 895, label: "Streaks and progress per course." }
+- date: 2026-12-27
+  title: Started rebuilding my lecture study dashboard
+  project: course-dashboard
+- date: 2026-12-27
+  title: Made this site plainer and added a blog
+  images:
+    - { src: site-before, w: 720, h: 900, label: "Before: a project page." }
+    - { src: site-after, w: 720, h: 900, label: "After: the same page." }
 - date: 2026-12-26
-  text: Added to the project pages why I built each project.
+  title: Added why I built each project
 - date: 2026-12-19
-  text: "Published an essay: Did we choose the bot?"
+  title: "Published an essay: Did we choose the bot?"
   link: https://medium.com/@rmfzzwg/did-we-choose-the-bot-f2c221ca38ec
 - date: 2026-08-01
   month: true
-  text: "Wrote: They were not born like this."
+  title: "Wrote: They were not born like this"
   link: /writing/they-were-not-born-like-this/
 - date: 2026-02-01
   month: true
-  text: "Wrote: System Error."
+  title: "Wrote: System Error"
   link: /writing/system-error/

@@ -1,6 +1,13 @@
 <ul class="updates">
 {% assign updates = site.data.updates | sort: "date" | reverse %}
+{% if include.project %}{% assign updates = updates | where: "project", include.project %}{% endif %}
 {% for u in updates limit: include.limit %}
-  <li><span class="date">{% if u.month %}{{ u.date | date: "%b %Y" }}{% else %}{{ u.date | date: "%-d %b %Y" }}{% endif %}</span><span>{% if u.link %}<a href="{{ u.link }}">{{ u.text }}</a>{% else %}{{ u.text }}{% endif %}</span></li>
+  <li>
+    <div class="head"><span class="date">{% if u.month %}{{ u.date | date: "%b %Y" }}{% else %}{{ u.date | date: "%-d %b %Y" }}{% endif %}</span><span class="title">{% if u.link %}<a href="{{ u.link }}">{{ u.title }}</a>{% else %}{{ u.title }}{% endif %}</span></div>
+    {% unless include.short %}
+      {% if u.text %}<p>{{ u.text }}</p>{% endif %}
+      {% for i in u.images %}<figure><a href="/assets/img/updates/{{ i.src }}.jpg"><img src="/assets/img/updates/{{ i.src }}.jpg" alt="{{ i.label | escape }}" loading="lazy" width="{{ i.w }}" height="{{ i.h }}"></a><figcaption>{{ i.label }}</figcaption></figure>{% endfor %}
+    {% endunless %}
+  </li>
 {% endfor %}
 </ul>

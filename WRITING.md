@@ -1,12 +1,15 @@
 # Adding an update to the blog
 
-Add three lines to `_data/updates.yml` (the link is optional). It shows on `/blog/`, and the newest four on the home page.
+Add an entry to `_data/updates.yml`. Only `date` and `title` are needed. `project: course-dashboard` also lists it under Updates on that project page. Pictures go in `assets/img/updates/` as JPG; `w` and `h` are their pixel size.
 
     - date: 2027-01-10
-      text: What happened, in one line.
-      link: /work/course-dashboard.html
+      title: A short title
+      project: course-dashboard
+      text: One or two sentences.
+      images:
+        - { src: study-new-thing, w: 1600, h: 1000, label: "What it shows." }
 
-Everything in this file is public once it is on `main`.
+Keep project names, older entries and the style as they are. Everything here is public once it is on `main`, so no lecture slides, exam pages, names, grades, notes or private data in text or pictures.
 
 # Adding a post
 
