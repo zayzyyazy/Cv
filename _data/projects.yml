@@ -45,3 +45,6 @@
   latest_label: "19 Dec 2026"
   name: "NorthStar"
   line: "Rules and human review for AI-assisted return decisions."
+- slug: planner
+  name: Planner
+  line: "One calm page for study, building and home."

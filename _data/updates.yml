@@ -1,5 +1,11 @@
 # One entry per update, any order. See WRITING.md.
 - date: 2026-12-27
+  title: Wrote up my new planner
+  short: Write-up
+  project: planner
+  text: "I planned my first real day with it, and this page tells how it got there."
+
+- date: 2026-12-27
   title: A new look, a study mode for notes and a side panel
   short: New look
   project: course-dashboard
