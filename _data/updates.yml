@@ -2,7 +2,7 @@
 - date: 2026-12-26
   title: New practice in my study dashboard
   project: course-dashboard
-  text: "Added on 25 and 26 December: a short must-know list per lecture, a wrap-up that carries one example through a lecture, a walk through a topic, a spot-the-wrong-statement drill and day streaks."
+  text: "Added on 26 December: walk me through a topic, a spot-the-wrong-statement drill and day streaks."
   images:
     - { src: study-walk-through, w: 1116, h: 1071, label: "Walk me through a topic: say it first, then check." }
     - { src: study-dont-mix, w: 744, h: 498, label: "Don't mix these up: find the statement that is off." }
