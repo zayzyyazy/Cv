@@ -1,6 +1,6 @@
 <ul class="posts" id="writing">
   <li><a href="https://medium.com/@rmfzzwg/did-we-choose-the-bot-f2c221ca38ec">Did we choose the bot?</a><br><span class="date">Dec 2026 · on Medium</span></li>
 {% for post in site.posts %}
-  <li><a href="{{ post.url }}">{{ post.title }}</a><br><span class="date">{{ post.date | date: "%b %Y" }} · {{ post.topics | join: ", " }}</span></li>
+  <li><a href="{{ post.url }}">{{ post.title }}</a><br><span class="date">{{ post.date | date: "%b %Y" }}{% if post.topics.size > 0 %} · {{ post.topics | join: ", " }}{% endif %}</span></li>
 {% endfor %}
 </ul>
