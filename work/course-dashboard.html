@@ -11,19 +11,18 @@ title: "Course Dashboard"
 <p class="box-meta"><b>My part:</b> My own project.<br><b>Built with:</b> Electron, React, Vite, Tailwind, Apple Vision, OpenAI API</p>
 <p class="box-meta"><a href="https://github.com/zayzyyazy/course-dashboard"><img class="pixel" src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></p>
 <ul class="jump" aria-label="Contents">
-<li><a href="#why-i-built-it">1.1 Idea</a></li>
-<li><a href="#from-lecture-to-topics">1.2 Topics</a></li>
-<li><a href="#practice-and-tutor">1.3 Practice</a></li>
-<li><a href="#notes">1.4 Notes</a></li>
-<li><a href="#planning-and-implementation">1.5 Planning</a></li>
-<li><a href="#when-a-study-guide-has-to-be-rebuilt">1.6 Rebuilds</a></li>
-<li><a href="#getting-a-semester-in">1.7 Import</a></li>
-<li><a href="#new-in-the-last-six-months">1.8 Checks</a></li>
+<li><a href="#january">1.1 Jan: I started it</a></li>
+<li><a href="#first">1.2 May: code history</a></li>
+<li><a href="#grow">1.3 May–Oct: planning, rebuilds</a></li>
+<li><a href="#checks">1.4 June–Dec: checks</a></li>
 {% include jump.html project="course-dashboard" %}</ul>
 </div>
 {% include updates.html project="course-dashboard" %}
 <div class="entry">
-<div class="head"><span class="date"><u>June–Dec 2026</u></span><h3 id="new-in-the-last-six-months">New in the last six months</h3></div>
+<div class="head"><span class="date"><u>June–Dec 2026</u></span><h3 id="checks">Checking every slide</h3></div>
+
+<h4 id="new-in-the-last-six-months">New in the last six months</h4>
+
 <h4>Focus labels</h4>
 <figure><a href="/assets/img/study-lecture-topics.jpg"><img src="/assets/img/study-lecture-topics.jpg" alt="Focus labels." loading="lazy" width="1600" height="1075"></a><figcaption>Each topic is marked by how much attention it needs, with a path through the lecture at the top.</figcaption></figure>
 <h4>Checks behind it</h4>
@@ -33,45 +32,51 @@ title: "Course Dashboard"
 <li>The old study material is saved before a rebuild.</li>
 <li>Credit totals are computed in code.</li>
 </ul>
+
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>October 2026</u></span><h3 id="when-a-study-guide-has-to-be-rebuilt">When a study guide has to be rebuilt</h3></div>
+<div class="head"><span class="date"><u>May–Oct 2026</u></span><h3 id="grow">Planning, rebuilds, import</h3></div>
+<p>Then it kept growing (no one is surprised).</p>
+<h4 id="planning-and-implementation">Planning and implementation</h4>
+
+<p>The home screen uses exam dates and study progress to suggest what to do next. I can chat about my study plan based on my real progress. Built with Electron, React, Vite, Tailwind, Apple Vision for local OCR and the OpenAI API.</p>
+<p><a href="https://github.com/zayzyyazy/course-dashboard">Code on GitHub</a></p>
+<h4 id="when-a-study-guide-has-to-be-rebuilt">When a study guide has to be rebuilt</h4>
+
 <p>AI processing is optional, with a cost estimate before generation. A failed first run remains visible and can be retried. When a refresh fails, the previous study material stays available alongside the error. The original PDF and my notes remain linked to the lecture.</p>
 <figure><a href="/assets/img/study-refresh-demo.png"><img src="/assets/img/study-refresh-demo.png" alt="A synthetic lecture with its previous study material still marked ready and a refresh failure warning." width="1180" height="1000"></a><figcaption>Isolated demo with an invented lecture and a forced refresh failure. The previous guide is still available.</figcaption></figure>
 <p>A successful rebuild replaces generated material. Progress and pins carry over for topics with matching titles. Before confirming, I can see what will be replaced, which notes will be kept and which progress may be affected.</p>
 <figure><a href="/assets/img/study-regeneration-demo.png"><img src="/assets/img/study-regeneration-demo.png" alt="Regeneration confirmation with notes, topic progress and matching-title caveat." width="1180" height="1000"></a><figcaption>Isolated demo with synthetic data. The confirmation shows what regeneration keeps and what may change.</figcaption></figure>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>October 2026</u></span><h3 id="getting-a-semester-in">Getting a semester in</h3></div>
-<p>I can link a whole course folder while the originals stay where they are. Re-linking skips duplicates. Scanned pages can use free on-device OCR, and handwriting can use optional AI transcription.</p>
+<h4 id="getting-a-semester-in">Getting a semester in</h4>
+
+<p>I can link a whole course folder while the originals stay where they are. Re-linking skips duplicates. Scanned pages can use free on-device OCR, and handwriting can use optional AI transcription (yes, even mine).</p>
 <figure><a href="/assets/img/study-relink-demo.png"><img src="/assets/img/study-relink-demo.png" alt="A synthetic course with one lecture and a relink message showing zero new PDFs." width="1000" height="560"></a><figcaption>Isolated demo. Linking the same source again leaves one lecture. The example is marked image-only.</figcaption></figure>
+
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>May–Oct 2026</u></span><h3 id="planning-and-implementation">Planning and implementation</h3></div>
-<p>The home screen uses exam dates and study progress to suggest what to do next. I can chat about my study plan based on my real progress. Built with Electron, React, Vite, Tailwind, Apple Vision for local OCR and the OpenAI API.</p>
-<p><a href="https://github.com/zayzyyazy/course-dashboard">Code on GitHub</a></p>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>May 2026</u></span><h3 id="from-lecture-to-topics">From lecture to topics</h3></div>
+<div class="head"><span class="date"><u>May 2026</u></span><h3 id="first">The first version</h3></div>
+<p>This is where the code history starts.</p>
+<h4 id="from-lecture-to-topics">From lecture to topics</h4>
+
 <p>A lecture becomes a tree of topics and subtopics. Topics get summaries and show what they build on. Exercise sheets attach to the same lecture so I can practise the material. I can save highlighted text as notes, pin things to revisit and track my progress.</p>
 <figure><a href="/assets/img/study-topic.jpg"><img src="/assets/img/study-topic.jpg" alt="A programming topic with summary and practice options." width="1280" height="840"></a><figcaption>A topic view, with the summary and practice available together.</figcaption></figure>
 <figure><a href="/assets/img/study-course.jpg"><img src="/assets/img/study-course.jpg" alt="A course page: linked exercise sheets and summaries, with scans flagged for OCR." width="1280" height="840"></a><figcaption>A course page: linked exercise sheets and summaries, with scans flagged for OCR.</figcaption></figure>
 <figure><a href="/assets/img/study-lecture.jpg"><img src="/assets/img/study-lecture.jpg" alt="A lecture: progress, the original PDF, a quick note and where it sits in the course." width="1280" height="840"></a><figcaption>A lecture: progress, the original PDF, a quick note and where it sits in the course.</figcaption></figure>
 <figure><a href="/assets/img/study-map.jpg"><img src="/assets/img/study-map.jpg" alt="The study map: every topic and subtopic in a lecture." width="1280" height="840"></a><figcaption>The study map: every topic and subtopic in a lecture.</figcaption></figure>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>May 2026</u></span><h3 id="practice-and-tutor">Practice and tutor</h3></div>
+<h4 id="practice-and-tutor">Practice and tutor</h4>
+
 <p>Exercise sheets attach to their lecture and are treated differently: problem types and procedures, linked to the subtopics they train. There is an exercise coach for practice and a tutor I can ask about a lecture, a topic or any highlighted sentence.</p>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>May 2026</u></span><h3 id="notes">Notes</h3></div>
+<h4 id="notes">Notes</h4>
+
 <p>I highlight text and save it as a note, pin it to the screen, or ask about it. Notes can be refined, merged, reordered, filtered by topic and studied in their own view.</p>
 <figure><a href="/assets/img/study-highlight.jpg"><img src="/assets/img/study-highlight.jpg" alt="Highlight a sentence and save it as a note, pin it, or ask AI about it." width="704" height="190"></a><figcaption>Highlight a sentence and save it as a note, pin it, or ask AI about it.</figcaption></figure>
 <figure><a href="/assets/img/study-pin.jpg"><img src="/assets/img/study-pin.jpg" alt="A pinned sentence stays floating on screen while I keep reading." width="700" height="230"></a><figcaption>A pinned sentence stays floating on screen while I keep reading.</figcaption></figure>
+
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>May 2026</u></span><h3 id="why-i-built-it">Why I built it</h3></div>
-<p>I started it because everything was scattered and I couldn't keep logs of so many things. The project has grown a lot over the past year, and I have been using it for that year. A demo phase with others is starting soon.</p>
-<p>I wanted to turn a semester of lecture PDFs into something I could study from without losing the work I'd already put in.</p>
+<div class="head"><span class="date"><u>Jan 2026</u></span><h3 id="january">I started using it</h3></div>
+
+<p>It started, honestly, because everything was scattered and I couldn't keep logs of so many things. Long story short, the project has grown a lot, and I have been using it since January 2026. A demo phase with others is starting soon. No pressure.</p>
+<p>I had a simple plan: turn a semester of lecture PDFs into something I could study from without losing the work I'd already put in. That was the whole plan. It kind of kept going.</p>
 <figure><a href="/assets/img/study-overview.jpg"><img src="/assets/img/study-overview.jpg" alt="The study overview: pinned lectures, the suggested next step and every course." width="1280" height="840"></a><figcaption>The study overview: pinned lectures, the suggested next step and every course.</figcaption></figure>
 </div>

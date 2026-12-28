@@ -1,4 +1,10 @@
 # One entry per update, any order. See WRITING.md.
+- date: 2026-12-28
+  title: Faster Python practice, longer exercises and a semester planner
+  short: Practice and planner
+  project: course-dashboard
+  text: "Added on 28 December: Python practice opens where I stopped and works by keyboard, longer exercises and examples, practising counted separately, a nudge to switch course after a long stretch, a report every 20 study hours and a semester planner."
+
 - date: 2026-12-27
   title: A new look, a study mode for notes and a side panel
   short: New look

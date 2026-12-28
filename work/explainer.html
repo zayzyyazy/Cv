@@ -7,26 +7,34 @@ title: "Project Explainer OS"
 <p class="date">Pinned</p>
 <h1>Project Explainer OS</h1>
 {% include last-updated.html project="explainer" %}
-<p>A folder of code, a vague README and no idea which settings matter. Drop it in and it tells you what it is, how to run it and where the README promises more than the code does.</p>
+<p>A folder of code, a vague README and no idea which settings matter. (a classic.) Drop it in and it tells you what it is, how to run it and where the README promises more than the code does.</p>
 <p class="box-meta"><b>My part:</b> The whole app.<br><b>Built with:</b> Next.js, React, TypeScript, LLM APIs<br><b>Status:</b> Working app · runs locally with your own API key</p>
 <p class="box-meta"><a href="https://github.com/zayzyyazy/project-explainer"><img class="pixel" src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></p>
 <ul class="jump" aria-label="Contents">
-<li><a href="#why-i-built-it">1.1 Idea</a></li>
-<li><a href="#the-problem">1.2 Problem</a></li>
-<li><a href="#how-it-works">1.3 How it works</a></li>
-<li><a href="#what-i-built">1.4 My build</a></li>
-<li><a href="#what-i-found-interesting">1.5 Findings</a></li>
-<li><a href="#an-example">1.6 Example</a></li>
-<li><a href="#screenshots">1.7 Screens</a></li>
+<li><a href="#day1">1.1 14 Apr: it works</a></li>
+<li><a href="#day2">1.2 15 Apr: caching</a></li>
+<li><a href="#v2">1.3 29 May: version 2</a></li>
 {% include jump.html project="explainer" %}</ul>
 </div>
 {% include updates.html project="explainer" %}
 <div class="entry">
-<div class="head"><span class="date"><u>April 2026</u></span><h3 id="the-problem">The problem</h3></div>
-<p>Someone hands you a codebase: a contractor handoff, a bought product, your own project from six months ago. The README is vague, nobody knows which env vars matter, and a generic AI chat gives you a fluffy summary instead of answers you can check.</p>
+<div class="head"><span class="date"><u>14 Apr 2026</u></span><h3 id="day1">The day it first worked</h3></div>
+<p>Folder in, report out. The first working version, with Claude doing the report (basic, but it ran).</p>
+
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>April–May 2026</u></span><h3 id="how-it-works">How it works</h3></div>
+<div class="head"><span class="date"><u>15 Apr 2026</u></span><h3 id="day2">Less waiting</h3></div>
+<p>Fixed the speed, got caching working, then toughened it up before testing. Not glamorous. Very needed.</p>
+
+</div>
+<div class="entry">
+<div class="head"><span class="date"><u>29 May 2026</u></span><h3 id="v2">Version 2, and how it works</h3></div>
+<p>Version 2 shipped. This is how it works now.</p>
+<h4 id="the-problem">The problem</h4>
+
+<p>Someone hands you a codebase: a contractor handoff, a bought product, your own project from six months ago. The README is vague, nobody knows which env vars matter, and a generic AI chat gives you a fluffy summary instead of answers you can check.</p>
+<h4 id="how-it-works">How it works</h4>
+
 <p>A web app where you upload a project folder or ZIP (or pick one of three deliberately messy sample repos). It scans the README, configs and priority source files, pulls hard facts out with deterministic extractors, classifies what kind of project it is, and only then asks a model for a structured report: what it is, the stack, how it's built, how to run it, and the risks. Each section can be expanded with code-grounded follow-ups.</p>
 <h4>System overview</h4>
 <ol>
@@ -38,22 +46,8 @@ title: "Project Explainer OS"
 <li><strong>Report cards, Expand, Ask AI</strong> expand-context.ts: grounded on scanned snippets</li>
 </ol>
 <p class="date">Simplified, but each step corresponds to a real module in the repository's lib/ folder.</p>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>April–May 2026</u></span><h3 id="what-i-built">What I built</h3></div>
-<ul>
-<li>The whole app: the upload flow, the README-first scanner with its file and size caps, and the deterministic extractors.</li>
-<li>The archetype classifier, the report prompt and schema (including a “README vs reality” field), and the report normalization.</li>
-<li>The card report UI with Expand and Ask AI, plus three intentionally messy sample repos to test it against.</li>
-<li>An earlier desktop version (Tauri, Rust, Claude API, SQLite library) that it grew out of.</li>
-</ul>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>April–May 2026</u></span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
-<p>The model doesn't get to guess first. Routes, env vars, scripts and dependencies are extracted from the code before the LLM writes anything, and the report has to say where the README oversells what the code actually ships.</p>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>April–May 2026</u></span><h3 id="an-example">An example</h3></div>
+<h4 id="an-example">An example</h4>
+
 <p class="date">Report excerpt for the bundled “Webhook Worker” sample</p>
 <pre><code>WATCH OUT · Risks &amp; gaps
 • No tests for webhook signature verification
@@ -62,14 +56,24 @@ title: "Project Explainer OS"
 
 ASK WHOEVER BUILT THIS
 • What happens when Redis is down?</code></pre>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>April–May 2026</u></span><h3 id="screenshots">Screenshots</h3></div>
+<h4 id="screenshots">Screenshots</h4>
+
 <figure><a href="/assets/img/explainer-report-full.webp"><img src="/assets/img/explainer-report.webp" alt="Project Explainer report for the Webhook Worker sample: what it is, tech stack, structure and data flow, run and deploy, risks and gaps." loading="lazy" width="1440" height="1130"></a><figcaption>The report for one of the bundled sample repos. Click to see the full page.</figcaption></figure>
 <figure><a href="/assets/img/explainer-workspace.webp"><img src="/assets/img/explainer-workspace.webp" alt="Project Explainer project desk: three sample repos and a folder or ZIP upload area." loading="lazy" width="1440" height="900"></a><figcaption>The project desk: try a sample or upload a folder / ZIP.</figcaption></figure>
 <p><a href="https://github.com/zayzyyazy/Project-explainer2">Code and notes on GitHub</a> · <a href="https://github.com/zayzyyazy/project-explainer">Earlier desktop version</a></p>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>April 2026</u></span><h3 id="why-i-built-it">Why I built it</h3></div>
-<p>I used this one heavily for a good while, before I moved to tracking my things another way, and I found it really usable.</p>
+<h4 id="what-i-built">What I built</h4>
+
+<ul>
+<li>The whole app: the upload flow, the README-first scanner with its file and size caps, and the deterministic extractors.</li>
+<li>The archetype classifier, the report prompt and schema (including a “README vs reality” field), and the report normalization.</li>
+<li>The card report UI with Expand and Ask AI, plus three intentionally messy sample repos to test it against.</li>
+<li>An earlier desktop version (Tauri, Rust, Claude API, SQLite library) that it grew out of.</li>
+</ul>
+<h4 id="what-i-found-interesting">What I found interesting</h4>
+
+<p>The model doesn't get to guess first. Routes, env vars, scripts and dependencies are extracted from the code before the LLM writes anything, and the report has to say where the README oversells what the code actually ships.</p>
+<h4 id="why-i-built-it">Why I built it</h4>
+
+<p>I used this one heavily for a good while, before I moved to tracking my things another way. Honestly, I found it really usable.</p>
+
 </div>

@@ -7,24 +7,23 @@ title: "AI Call QA Cockpit"
 <p class="date">Pinned</p>
 <h1>AI Call QA Cockpit</h1>
 {% include last-updated.html project="call-qa" %}
-<p>The same mistake hides across many calls. This pins it to the exact moment, links it to other calls and keeps track of what was changed to fix it.</p>
+<p>The same mistake hides across many calls. This pins it to the exact moment, links it to other calls and keeps track of what was changed to fix it. No more swearing you've heard it before and not being able to prove it.</p>
 <p class="box-meta"><b>My part:</b> The app, the call pipeline and the evidence model.<br><b>Built with:</b> Tauri 2, React, TypeScript, Rust, OpenAI API<br><b>Status:</b> Desktop app · later evolved into a domain-specific version</p>
 <p class="box-meta"><a href="https://github.com/zayzyyazy/ai-call-qa-cockpit"><img class="pixel" src="/assets/img/px-floppy.svg" alt="">Code on GitHub</a></p>
 <ul class="jump" aria-label="Contents">
-<li><a href="#why-i-built-it">1.1 Idea</a></li>
-<li><a href="#the-problem">1.2 Problem</a></li>
-<li><a href="#how-it-works">1.3 How it works</a></li>
-<li><a href="#what-i-built">1.4 My build</a></li>
-<li><a href="#what-i-found-interesting">1.5 Findings</a></li>
+<li><a href="#v1">1.1 19 May: rebuilt</a></li>
+<li><a href="#public">1.2 9 Jun: public</a></li>
 {% include jump.html project="call-qa" %}</ul>
 </div>
 {% include updates.html project="call-qa" %}
 <div class="entry">
-<div class="head"><span class="date"><u>May–June 2026</u></span><h3 id="the-problem">The problem</h3></div>
-<p>Improving a voice or support agent means listening to calls, writing down what went wrong, and noticing when the same problem keeps coming back. Usually that lives in scattered notes, and patterns across calls get lost.</p>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>May–June 2026</u></span><h3 id="how-it-works">How it works</h3></div>
+<div class="head"><span class="date"><u>19 May 2026</u></span><h3 id="v1">Rebuilding the first version</h3></div>
+<p>I rebuilt the source from the start (again, yes).</p>
+<h4 id="the-problem">The problem</h4>
+
+<p>Improving a voice or support agent means listening to calls, writing down what went wrong, and noticing when the same problem keeps coming back. Usually that lives in scattered notes, and the patterns go there to die.</p>
+<h4 id="how-it-works">How it works</h4>
+
 <p>A desktop app that imports call recordings, transcribes them, drafts an analysis (caller intent, call result, main issue, likely root cause), and lets a reviewer correct it, pin evidence to moments in the call, and link issues across calls. Experiments track which prompt or workflow change was tried for which issue.</p>
 <h4>Conceptual flow</h4>
 <ol>
@@ -36,21 +35,24 @@ title: "AI Call QA Cockpit"
 <li><strong>Experiments + meeting-ready summaries</strong> </li>
 </ol>
 <p class="date">A simplified overview of the app's review loop, not a diagram of the code. No screenshots: the app is built to hold real call recordings.</p>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>May–June 2026</u></span><h3 id="what-i-built">What I built</h3></div>
+<h4 id="what-i-built">What I built</h4>
+
 <ul>
 <li>The app itself: Tauri 2 shell, React/TypeScript interface and Rust side.</li>
 <li>The call ingest and draft pipeline, the call-review prompt and the editable AI analysis.</li>
 <li>The issue, evidence and experiment model that ties findings back to specific calls.</li>
 </ul>
+
 </div>
 <div class="entry">
-<div class="head"><span class="date"><u>May–June 2026</u></span><h3 id="what-i-found-interesting">What I found interesting</h3></div>
-<p>The AI output is treated as a starting point a reviewer corrects, not as the answer. The value is in the evidence trail: which moment in which call shows the problem, and what was changed because of it. It later became the base for a more domain-specific version.</p>
+<div class="head"><span class="date"><u>9 Jun 2026</u></span><h3 id="public">Out in public</h3></div>
+<p>First public release, with a README and everything.</p>
+<h4 id="what-i-found-interesting">What I found interesting</h4>
+
+<p>The AI output is treated as a starting point a reviewer corrects, not as the answer (it does not get the last word). The value is in the evidence trail: which moment in which call shows the problem, and what was changed because of it. It later became the base for a more domain-specific version.</p>
 <p><a href="https://github.com/zayzyyazy/ai-call-qa-cockpit">Code and notes on GitHub</a></p>
-</div>
-<div class="entry">
-<div class="head"><span class="date"><u>May 2026</u></span><h3 id="why-i-built-it">Why I built it</h3></div>
-<p>I didn't want so many scattered projects. This is the idea the inbound dashboard later grew out of.</p>
+<h4 id="why-i-built-it">Why I built it</h4>
+
+<p>In my defence, I didn't want so many scattered projects. So this is the idea the inbound dashboard later grew out of.</p>
+
 </div>
