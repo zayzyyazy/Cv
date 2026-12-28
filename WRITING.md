@@ -11,6 +11,8 @@ Add an entry to `_data/updates.yml`. Only `date` and `title` are needed; `short`
 
 Keep project names, older entries and the style as they are. Everything here is public once it is on `main`, so no lecture slides, exam pages, names, grades, notes or private data in text or pictures.
 
+Personal pieces are the exception: Zay wants them under Notes, not in the home page's Writing list. Add each as a page in `notes/` with `hidden: true` and list it under "Writing" in `notes/index.html`.
+
 # Adding a post
 
 Create `_posts/YYYY-MM-DD-short-name.md`:
